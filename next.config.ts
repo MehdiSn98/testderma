@@ -7,6 +7,13 @@ const __filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(__filename)
 
 const nextConfig: NextConfig = {
+  serverExternalPackages: ['sharp'],
+  outputFileTracingIncludes: {
+    '/**': [
+      './node_modules/@img/sharp-libvips-linux-x64/**/*',
+      './node_modules/@img/sharp-linux-x64/**/*',
+    ],
+  },
   // جلوگیری از رفتار عجیب اسکرول موقع ریفرش
   experimental: {
     scrollRestoration: true,

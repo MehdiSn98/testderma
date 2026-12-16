@@ -231,6 +231,14 @@ input[name='phoneHref'] {
   border-bottom: 1px solid var(--theme-border-color);
 }
 
+.step-nav__home {
+  width: auto !important;
+  height: auto !important;
+  overflow: visible !important;
+  display: inline-flex !important;
+  align-items: center !important;
+}
+
 .nav {
   background: var(--theme-elevation-50);
   border-inline-end: 1px solid var(--theme-border-color);

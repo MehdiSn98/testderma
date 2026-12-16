@@ -5,19 +5,29 @@ export default function AdminIcon() {
     <span
       title="پنل مدیریت کلینیک پوست و مو"
       style={{
-        width: '28px',
-        height: '28px',
+        width: '26px',
+        height: '26px',
         borderRadius: '8px',
-        background: 'linear-gradient(135deg, #3b271a 0%, #6b4a32 100%)',
-        color: '#faf6f0',
+        background: '#faf6f0',
         display: 'inline-flex',
         alignItems: 'center',
         justifyContent: 'center',
-        fontSize: '15px',
-        border: '1px solid rgba(216, 181, 138, 0.4)',
+        overflow: 'hidden',
+        flexShrink: 0,
+        border: '1px solid rgba(216, 181, 138, 0.7)',
+        boxShadow: '0 2px 6px rgba(59, 39, 26, 0.15)',
       }}
     >
-      🩺
+      <img
+        src="/images/logo-open.webp"
+        alt="کلینیک پوست و مو"
+        style={{
+          width: '100%',
+          height: '100%',
+          objectFit: 'cover',
+          display: 'block',
+        }}
+      />
     </span>
   )
 }

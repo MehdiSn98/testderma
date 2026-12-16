@@ -6,9 +6,66 @@
   font-display: swap;
 }
 
-:root {
+:root,
+html[data-theme='light'] {
   --font-body: 'YekanBakh', system-ui, -apple-system, sans-serif;
   --font-serif: 'YekanBakh', system-ui, -apple-system, sans-serif;
+
+  /* Clinic Cream / Coffee / Gold Palette */
+  --theme-bg: #faf6f0;
+  --theme-text: #3b271a;
+  --theme-input-bg: #ffffff;
+  --theme-border-color: #dfd1b8;
+
+  --theme-elevation-0: #ffffff;
+  --theme-elevation-50: #f8f4ed;
+  --theme-elevation-100: #f2eadf;
+  --theme-elevation-150: #e7d7be;
+  --theme-elevation-200: #dfd1b8;
+  --theme-elevation-250: #d8c7ab;
+  --theme-elevation-300: #cda978;
+  --theme-elevation-400: #b28d61;
+  --theme-elevation-500: #8c6b4d;
+  --theme-elevation-600: #6b5340;
+  --theme-elevation-700: #5a3b26;
+  --theme-elevation-800: #4a3525;
+  --theme-elevation-900: #3b271a;
+  --theme-elevation-1000: #26180f;
+
+  --theme-success-50: #f3f7f1;
+  --theme-success-100: #e2ede0;
+  --theme-success-500: #4a6b48;
+  --theme-success-700: #355133;
+
+  --theme-warning-50: #fdf6ea;
+  --theme-warning-100: #f9e8cc;
+  --theme-warning-500: #b57b2e;
+
+  --theme-error-50: #fdf1ef;
+  --theme-error-100: #f8dcd8;
+  --theme-error-500: #a84239;
+}
+
+html[data-theme='dark'] {
+  --theme-bg: #1c120c;
+  --theme-text: #faf6f0;
+  --theme-input-bg: #26180f;
+  --theme-border-color: rgba(216, 181, 138, 0.25);
+
+  --theme-elevation-0: #1c120c;
+  --theme-elevation-50: #26180f;
+  --theme-elevation-100: #312016;
+  --theme-elevation-150: #3b271a;
+  --theme-elevation-200: #4a3525;
+  --theme-elevation-250: #5a3b26;
+  --theme-elevation-300: #6b4a32;
+  --theme-elevation-400: #8c6b4d;
+  --theme-elevation-500: #b28d61;
+  --theme-elevation-600: #cda978;
+  --theme-elevation-700: #d8b58a;
+  --theme-elevation-800: #e7d7be;
+  --theme-elevation-900: #f8f4ed;
+  --theme-elevation-1000: #faf6f0;
 }
 
 html,
@@ -156,5 +213,87 @@ input[name='phoneHref'] {
 }
 
 .card {
+  border-radius: 16px;
+  border: 1px solid var(--theme-border-color);
+  background: var(--theme-elevation-0);
+  box-shadow: 0 6px 20px rgba(59, 39, 26, 0.06);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.card:hover {
+  border-color: #cda978;
+  box-shadow: 0 10px 24px rgba(59, 39, 26, 0.12);
+}
+
+/* Header & Sidebar Clinic Theme */
+.app-header {
+  background: var(--theme-elevation-50);
+  border-bottom: 1px solid var(--theme-border-color);
+}
+
+.nav {
+  background: var(--theme-elevation-50);
+  border-inline-end: 1px solid var(--theme-border-color);
+}
+
+.nav__link--active,
+.nav__link[aria-current='page'] {
+  background: linear-gradient(135deg, #3b271a 0%, #5a3b26 100%);
+  color: #faf6f0 !important;
+}
+
+/* Primary & Secondary Clinic Buttons */
+.btn--style-primary {
+  background: linear-gradient(135deg, #3b271a 0%, #5a3b26 100%);
+  color: #faf6f0;
+  border: 1px solid rgba(216, 181, 138, 0.4);
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(59, 39, 26, 0.16);
+  transition: filter 0.2s ease, transform 0.15s ease;
+}
+
+.btn--style-primary:hover:not(:disabled) {
+  filter: brightness(1.08);
+}
+
+.btn--style-secondary {
+  border-radius: 10px;
+  border-color: var(--theme-border-color);
+  background: var(--theme-elevation-50);
+}
+
+/* Inputs & Form Controls */
+.field-type input:not([type='checkbox']):not([type='radio']),
+.field-type textarea,
+.rs__control {
+  border-radius: 10px !important;
+  border-color: var(--theme-border-color) !important;
+}
+
+.field-type input:not([type='checkbox']):not([type='radio']):focus,
+.field-type textarea:focus {
+  border-color: #cda978 !important;
+  box-shadow: 0 0 0 3px rgba(205, 169, 120, 0.22);
+}
+
+/* Login & First User Card */
+.login__form,
+.create-first-user__form {
+  background: var(--theme-elevation-0);
+  border: 1px solid var(--theme-border-color);
+  border-radius: 20px;
+  padding: 28px;
+  box-shadow: 0 14px 36px rgba(59, 39, 26, 0.1);
+}
+
+/* Tables & Pills */
+.table table {
+  background: var(--theme-elevation-0);
   border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--theme-border-color);
+}
+
+.pill {
+  border-radius: 999px;
 }

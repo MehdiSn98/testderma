@@ -100,9 +100,10 @@ export default function Footer({ settings }) {
         </div>
       </div>
 
-      <div className="pt-6 border-t border-clinic-gold/10 text-center text-[11px] sm:text-xs text-clinic-cream-light/85 relative z-10">
-        <p>
-          © {new Date().getFullYear()} {copyrightText}
+      <div className="pt-6 border-t border-clinic-gold/10 text-center text-[11px] sm:text-xs text-clinic-cream-light/85 relative z-10 space-y-1.5">
+        <p>{copyrightText}</p>
+        <p dir="ltr" className="text-[11px] text-clinic-gold/80 font-medium">
+          Made With ☕ By TheRedSn0w
         </p>
       </div>
     </footer>

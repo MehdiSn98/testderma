@@ -5,7 +5,7 @@ export const servicesSlides = [
     title: 'لیزر موهای زائد و درمانی',
     description:
       'تجربه‌ای بدون درد با پیشرفته‌ترین دستگاه‌های روز دنیا، مناسب تمامی تیپ‌های پوستی با جواب‌دهی فوق‌العاده.',
-    images: ['/images/laser-hand.png', '/images/laser2.png', '/images/laser3.png'],
+    images: ['/images/laser-hand.webp', '/images/laser2.webp', '/images/laser3.webp'],
     link: '/services#laser',
     badge: 'لیزر',
     fullDetails:
@@ -17,7 +17,7 @@ export const servicesSlides = [
     title: 'تزریق تخصصی بوتاکس و فیلر',
     description:
       'رفع چین‌وچروک، فرم‌دهی طبیعی لب، گونه و زاویه فک با معتبرترین برندهای دارای تاییدیه وزارت بهداشت.',
-    image: ['/images/bootox.png', '/images/bootox.png', '/images/bootox.png'],
+    image: ['/images/bootox.webp', '/images/bootox.webp', '/images/bootox.webp'],
     link: '/services#botox-filler',
     badge: 'زیبایی',
     fullDetails:
@@ -29,7 +29,7 @@ export const servicesSlides = [
     title: 'جوان‌سازی و پاکسازی تخصصی',
     description:
       'فیشیال عمقی، آبرسانی، درخشان‌سازی و رفع لک و منافذ باز پوست زیر نظر مستقیم پزشک متخصص.',
-    image: ['/images/clean.png', '/images/clean.png', '/images/clean.png'],
+    image: ['/images/clean.webp', '/images/clean.webp', '/images/clean.webp'],
     link: '/services#rejuvenation',
     badge: 'مراقبت پوست',
     fullDetails:
@@ -41,7 +41,7 @@ export const servicesSlides = [
     title: 'مزوتراپی تخصصی و PRP',
     description:
       'تقویت ریشه مو، درمان ریزش شديد، کلاژن‌سازی و جوانسازی عمیق پوست با تکنیک‌های پیشرفته PRP و مزوتراپی.',
-    image: ['/images/prp.png', '/images/prp.png', '/images/prp.png'],
+    image: ['/images/prp.webp', '/images/prp.webp', '/images/prp.webp'],
     link: '/services#mesotherapy-prp',
     badge: 'درمانی',
     fullDetails:
@@ -53,7 +53,7 @@ export const servicesSlides = [
     title: 'جراحی خال و نمونه‌برداری پوستی',
     description:
       'برداشتن انواع خال و ضایعات پوستی بدون جاگذاری اسکار و انجام نمونه‌برداری‌های تخصصی با بالاترین دقت.',
-    image: ['/images/biopsy2.png', '/images/biopsy2.png', '/images/biopsy2.png'],
+    image: ['/images/biopsy2.webp', '/images/biopsy2.webp', '/images/biopsy2.webp'],
     link: '/services#biopsy-mole',
     badge: 'جراحی سرپایی',
     fullDetails:

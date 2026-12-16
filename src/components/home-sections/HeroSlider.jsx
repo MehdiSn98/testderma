@@ -2,42 +2,103 @@
 
 import { useState, useEffect, useRef } from 'react'
 import Link from 'next/link'
+import ImageWithSkeleton from '@/components/common/ImageWithSkeleton'
 import { servicesSlides } from '@/data/services'
 
-export default function HeroSlider() {
+export default function HeroSlider({ slides = servicesSlides }) {
+  const SLIDE_DURATION = 5000
+  const activeSlides = slides && slides.length > 0 ? slides : servicesSlides
   const [currentSlide, setCurrentSlide] = useState(0)
+  const [loadedSlides, setLoadedSlides] = useState(() => new Set([0]))
+  const [timerKey, setTimerKey] = useState(0)
+  const [isPaused, setIsPaused] = useState(false)
+  const [waitingPreloader, setWaitingPreloader] = useState(false)
   const touchStartX = useRef(0)
   const touchEndX = useRef(0)
   const timerRef = useRef(null)
+  const remainingRef = useRef(SLIDE_DURATION)
+  const startedAtRef = useRef(Date.now())
+
+  useEffect(() => {
+    if (document.documentElement.dataset.preloader === 'active') {
+      setWaitingPreloader(true)
+      clearSlideTimer()
+      remainingRef.current = SLIDE_DURATION
+      setCurrentSlide(0)
+    }
+
+    const onPreloaderDone = () => {
+      remainingRef.current = SLIDE_DURATION
+      setCurrentSlide(0)
+      setTimerKey((prev) => prev + 1)
+      setWaitingPreloader(false)
+    }
+
+    window.addEventListener('clinic-preloader-done', onPreloaderDone)
+    return () => window.removeEventListener('clinic-preloader-done', onPreloaderDone)
+  }, [])
+
+  useEffect(() => {
+    setLoadedSlides((prev) => {
+      if (prev.has(currentSlide)) return prev
+      const next = new Set(prev)
+      next.add(currentSlide)
+      return next
+    })
+  }, [currentSlide])
+
+  const clearSlideTimer = () => {
+    if (timerRef.current) {
+      clearTimeout(timerRef.current)
+      timerRef.current = null
+    }
+  }
+
+  const scheduleNextSlide = (delay) => {
+    clearSlideTimer()
+    startedAtRef.current = Date.now()
+    timerRef.current = setTimeout(() => {
+      remainingRef.current = SLIDE_DURATION
+      setCurrentSlide((prev) => (prev === activeSlides.length - 1 ? 0 : prev + 1))
+      setTimerKey((prev) => prev + 1)
+    }, Math.max(50, delay))
+  }
 
   const resetTimer = () => {
-    if (timerRef.current) clearInterval(timerRef.current)
-
-    timerRef.current = setInterval(() => {
-      setCurrentSlide((prev) =>
-        prev === servicesSlides.length - 1 ? 0 : prev + 1
-      )
-    }, 5000)
+    remainingRef.current = SLIDE_DURATION
+    setTimerKey((prev) => prev + 1)
+    if (!isPaused) {
+      scheduleNextSlide(SLIDE_DURATION)
+    }
   }
 
   useEffect(() => {
-    resetTimer()
+    if (isPaused || waitingPreloader) return
+    scheduleNextSlide(remainingRef.current)
+    return () => clearSlideTimer()
+  }, [currentSlide, timerKey, isPaused, waitingPreloader, activeSlides.length])
 
-    return () => {
-      if (timerRef.current) clearInterval(timerRef.current)
-    }
-  }, [])
+  const handleMouseEnter = () => {
+    clearSlideTimer()
+    const elapsed = Date.now() - startedAtRef.current
+    remainingRef.current = Math.max(50, remainingRef.current - elapsed)
+    setIsPaused(true)
+  }
+
+  const handleMouseLeave = () => {
+    setIsPaused(false)
+  }
 
   const nextSlide = () => {
     setCurrentSlide((prev) =>
-      prev === servicesSlides.length - 1 ? 0 : prev + 1
+      prev === activeSlides.length - 1 ? 0 : prev + 1
     )
     resetTimer()
   }
 
   const prevSlide = () => {
     setCurrentSlide((prev) =>
-      prev === 0 ? servicesSlides.length - 1 : prev - 1
+      prev === 0 ? activeSlides.length - 1 : prev - 1
     )
     resetTimer()
   }
@@ -66,14 +127,17 @@ export default function HeroSlider() {
     <section className="max-w-6xl mx-auto px-4 sm:px-6">
       <div
         className="relative w-full h-[300px] sm:h-[400px] md:h-[500px] rounded-3xl overflow-hidden isolation-isolate shadow-clinic-hero"
+        onMouseEnter={handleMouseEnter}
+        onMouseLeave={handleMouseLeave}
         onTouchStart={handleTouchStart}
         onTouchMove={handleTouchMove}
         onTouchEnd={handleTouchEnd}
       >
-        {servicesSlides.map((slide, index) => {
+        {activeSlides.map((slide, index) => {
           // استخراج هوشمند اولین تصویر، چه به صورت single string باشه چه array (با اسم images یا image)
           const rawImg = slide.images || slide.image
           const bgImage = Array.isArray(rawImg) ? rawImg[0] : rawImg
+          const shouldRenderImage = index === 0 || index === currentSlide || loadedSlides.has(index)
 
           return (
             <div
@@ -84,10 +148,18 @@ export default function HeroSlider() {
                   : 'opacity-0 z-0 pointer-events-none'
               }`}
             >
-              <div
-                className="absolute inset-[-3px] bg-cover bg-center bg-no-repeat scale-100 transition-transform duration-[7000ms] ease-linear"
-                style={{ backgroundImage: `url('${bgImage}')` }}
-              >
+              <div className="absolute inset-0">
+                {shouldRenderImage && (
+                  <ImageWithSkeleton
+                    src={bgImage}
+                    alt={slide.title}
+                    fill
+                    priority={index === 0}
+                    fetchPriority={index === 0 ? 'high' : 'auto'}
+                    sizes="(max-width: 640px) 100vw, (max-width: 1200px) 92vw, 1152px"
+                    className="object-cover object-center"
+                  />
+                )}
                 <div className="absolute inset-0 bg-gradient-to-t from-clinic-coffee-darkest/90 via-clinic-coffee-darkest/60 to-clinic-coffee-darkest/25 md:bg-gradient-to-l md:from-clinic-coffee-darkest/25 md:via-clinic-coffee-darkest/70 md:to-clinic-coffee-darkest/90" />
               </div>
 
@@ -97,9 +169,15 @@ export default function HeroSlider() {
                     {slide.badge}
                   </span>
 
-                  <h1 className="text-2xl sm:text-4xl font-bold text-clinic-cream-light leading-tight mb-3 drop-shadow-md">
-                    {slide.title}
-                  </h1>
+                  {index === 0 ? (
+                    <h1 className="text-2xl sm:text-4xl font-bold text-clinic-cream-light leading-tight mb-3 drop-shadow-md">
+                      {slide.title}
+                    </h1>
+                  ) : (
+                    <h2 className="text-2xl sm:text-4xl font-bold text-clinic-cream-light leading-tight mb-3 drop-shadow-md">
+                      {slide.title}
+                    </h2>
+                  )}
 
                   <p className="text-clinic-cream-dark text-xs sm:text-sm md:text-base mb-6 leading-relaxed font-normal line-clamp-2 sm:line-clamp-3 drop-shadow">
                     {slide.description}
@@ -154,22 +232,37 @@ export default function HeroSlider() {
         </button>
 
         {/* نقاط راهنما (Dots) */}
-        <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-30 flex items-center gap-1.5">
-          {servicesSlides.map((_, index) => (
-            <button
-              key={index}
-              onClick={() => {
-                setCurrentSlide(index)
-                resetTimer()
-              }}
-              aria-label={`برو به اسلاید ${index + 1}`}
-              className={`h-2 rounded-full transition-all duration-300 ${
-                index === currentSlide
-                  ? 'w-6 bg-clinic-cream-card'
-                  : 'w-2 bg-white/40 hover:bg-white/70'
-              }`}
-            />
-          ))}
+        <div className="absolute bottom-3 left-1/2 -translate-x-1/2 z-30 flex items-center gap-0.5">
+          {activeSlides.map((_, index) => {
+            const isActive = index === currentSlide
+            return (
+              <button
+                key={index}
+                onClick={() => {
+                  setCurrentSlide(index)
+                  resetTimer()
+                }}
+                aria-label={`برو به اسلاید ${index + 1}`}
+                className="min-w-[28px] min-h-[28px] flex items-center justify-center rounded-full focus:outline-none"
+              >
+                <span
+                  className={`relative block h-2.5 rounded-full overflow-hidden transition-all duration-300 ${
+                    isActive
+                      ? 'w-9 sm:w-11 bg-clinic-coffee-darkest/55 border border-clinic-cream-card/80 backdrop-blur-sm shadow-sm'
+                      : 'w-2.5 bg-white/40 border border-white/30 hover:bg-white/70'
+                  }`}
+                >
+                  {isActive && (
+                    <span
+                      key={`${currentSlide}-${timerKey}`}
+                      style={{ animationPlayState: isPaused || waitingPreloader ? 'paused' : 'running' }}
+                      className="absolute inset-0 rounded-full bg-clinic-cream-card animate-hero-dot-progress"
+                    />
+                  )}
+                </span>
+              </button>
+            )
+          })}
         </div>
       </div>
     </section>

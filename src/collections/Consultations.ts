@@ -2,8 +2,17 @@ import type { CollectionConfig } from 'payload'
 
 export const Consultations: CollectionConfig = {
   slug: 'consultations',
+  labels: {
+    singular: 'درخواست مشاوره',
+    plural: 'درخواست‌های مشاوره',
+  },
   admin: {
     useAsTitle: 'fullName',
+    defaultColumns: ['fullName', 'phone', 'service', 'status', 'createdAt'],
+    group: 'ارتباط با بیماران',
+  },
+  access: {
+    create: () => true,
   },
   fields: [
     {
@@ -39,6 +48,15 @@ export const Consultations: CollectionConfig = {
         { label: 'بایگانی / کنسلی', value: 'archived' },
       ],
       defaultValue: 'pending',
+      required: true,
+      admin: {
+        position: 'sidebar',
+      },
+    },
+    {
+      name: 'adminNotes',
+      type: 'textarea',
+      label: 'یادداشت داخلی (فقط برای مدیر)',
       admin: {
         position: 'sidebar',
       },

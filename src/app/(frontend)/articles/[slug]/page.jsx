@@ -1,0 +1,105 @@
+import Link from 'next/link'
+import { notFound } from 'next/navigation'
+import { RichText } from '@payloadcms/richtext-lexical/react'
+import ImageWithSkeleton from '@/components/common/ImageWithSkeleton'
+import { getArticleBySlug } from '@/lib/payload'
+
+export async function generateMetadata({ params }) {
+  const { slug } = await params
+  const article = await getArticleBySlug(slug)
+
+  if (!article) return { title: 'مقاله پیدا نشد' }
+
+  return {
+    title: `${article.title} | کلینیک زیبایی`,
+    description: article.excerpt,
+  }
+}
+
+export default async function ArticleDetailPage({ params }) {
+  const { slug } = await params
+  const article = await getArticleBySlug(slug)
+
+  if (!article) {
+    notFound()
+  }
+
+  const isLexicalContent =
+    article.content && typeof article.content === 'object' && 'root' in article.content
+
+  const categoryLabels = {
+    education: 'آموزش پوستی',
+    news: 'اخبار و مقالات',
+    care: 'مراقبت‌های زیبایی',
+  }
+
+  return (
+    <div className="max-w-3xl mx-auto px-4 py-10 sm:py-14">
+      <article className="bg-[#fcf8f2] border border-[#3b271a]/10 rounded-3xl p-5 sm:p-8 shadow-clinic-card">
+        {/* هدر مقاله */}
+        <div className="mb-6">
+          <div className="flex items-center gap-2 text-xs text-[#735741] mb-2">
+            <span>{article.date}</span>
+            <span>•</span>
+            <span className="font-semibold text-[#3b271a]">
+              {categoryLabels[article.category] || 'مطلب وبلاگ'}
+            </span>
+          </div>
+          <h1 className="text-xl sm:text-3xl font-bold text-[#3b271a] leading-snug sm:leading-relaxed break-words">
+            {article.title}
+          </h1>
+        </div>
+
+        {/* بخش ویدیو یا تصویر اصلی */}
+        {article.type === 'video' && article.videoUrl ? (
+          <div className="relative w-full aspect-video rounded-2xl overflow-hidden border border-[#3b271a]/10 mb-8 bg-black shadow-md">
+            <iframe
+              src={article.videoUrl}
+              className="w-full h-full"
+              allowFullScreen
+              title={article.title}
+            ></iframe>
+          </div>
+        ) : (
+          <div className="relative w-full h-64 sm:h-96 rounded-2xl overflow-hidden border border-[#3b271a]/10 mb-8 shadow-sm">
+            <ImageWithSkeleton
+              src={article.thumbnail}
+              alt={article.title}
+              fill
+              sizes="(max-width: 768px) 100vw, 768px"
+              className="object-cover"
+              priority
+            />
+          </div>
+        )}
+
+        {/* خلاصه مقاله */}
+        <div className="p-4 rounded-2xl bg-[#f5ebd9]/60 border border-[#3b271a]/10 mb-6 text-xs sm:text-sm text-[#3b271a] font-medium leading-relaxed">
+          {article.excerpt}
+        </div>
+
+        {/* محتوای اصلی مقاله */}
+        {isLexicalContent ? (
+          <div className="prose prose-sm sm:prose-base max-w-none text-[#735741] leading-relaxed space-y-4 break-words mb-10">
+            <RichText data={article.content} />
+          </div>
+        ) : (
+          <div
+            className="prose prose-sm sm:prose-base max-w-none text-[#735741] leading-relaxed space-y-4 break-words mb-10"
+            dangerouslySetInnerHTML={{ __html: String(article.content || '') }}
+          />
+        )}
+
+        {/* دکمه بازگشت به لیست مقالات */}
+        <div className="pt-6 border-t border-[#3b271a]/10 flex justify-center">
+          <Link
+            href="/articles"
+            className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-[#3b271a] text-[#fcf8f2] hover:bg-[#523725] text-xs sm:text-sm font-semibold transition-all duration-200 shadow-sm hover:shadow"
+          >
+            بازگشت به لیست مقالات
+          </Link>
+        </div>
+      </article>
+    </div>
+  )
+}

@@ -1,0 +1,152 @@
+import type { GlobalConfig } from 'payload'
+
+export const SiteSettings: GlobalConfig = {
+  slug: 'site-settings',
+  label: 'تنظیمات سایت و مطب',
+  admin: {
+    group: 'تنظیمات و صفحات',
+  },
+  access: {
+    read: () => true,
+  },
+  fields: [
+    {
+      type: 'tabs',
+      tabs: [
+        {
+          label: 'هویت و برندینگ',
+          fields: [
+            {
+              name: 'clinicName',
+              type: 'text',
+              label: 'عنوان اصلی مطب / پزشک',
+              defaultValue: 'دکتر متخصص پوست و مو',
+              required: true,
+            },
+            {
+              name: 'clinicSubtitle',
+              type: 'text',
+              label: 'زیرعنوان هدر',
+              defaultValue: 'مطب تخصصی زیبایی و لیزر',
+            },
+            {
+              name: 'footerTitle',
+              type: 'text',
+              label: 'عنوان فوتر',
+              defaultValue: 'مطب تخصصی پوست و مو',
+            },
+            {
+              name: 'footerDescription',
+              type: 'textarea',
+              label: 'توضیحات کوتاه فوتر',
+              defaultValue:
+                'ارائه جدیدترین خدمات درمانی و زیبایی پوست، مو و لیزر با بهره‌گیری از پیشرفته‌ترین تجهیزات روز دنیا و کادر مجرب.',
+            },
+            {
+              name: 'copyrightText',
+              type: 'text',
+              label: 'متن کپی‌رایت فوتر',
+              defaultValue:
+                'تمامی حقوق مادی و معنوی این وب‌سایت متعلق به مطب تخصصی پوست و مو می‌باشد.',
+            },
+          ],
+        },
+        {
+          label: 'نوبت‌دهی و تماس',
+          fields: [
+            {
+              name: 'nobatUrl',
+              type: 'text',
+              label: 'لینک سامانه نوبت‌دهی اینترنتی',
+              defaultValue: 'https://nobat.it/doctor',
+            },
+            {
+              name: 'nobatButtonText',
+              type: 'text',
+              label: 'متن دکمه نوبت‌دهی',
+              defaultValue: 'ثبت نوبت اینترنتی',
+            },
+            {
+              name: 'phone',
+              type: 'text',
+              label: 'شماره تماس مطب (نمایشی)',
+              defaultValue: '061-53230035',
+            },
+            {
+              name: 'phoneHref',
+              type: 'text',
+              label: 'شماره تماس بدون خط تیره (برای لینک تماس)',
+              defaultValue: '06153230035',
+            },
+            {
+              name: 'address',
+              type: 'textarea',
+              label: 'آدرس کامل مطب',
+              defaultValue:
+                'آبادان، خیابان امیری، خیابان پرویزی، مجتمع دهکده سلامت، طبقه اول',
+            },
+            {
+              name: 'workingHours',
+              type: 'text',
+              label: 'ساعات کاری مطب',
+              defaultValue: 'شنبه تا پنجشنبه: ۱۵:۰۰ الی ۲۰:۰۰',
+            },
+            {
+              name: 'googleMapsEmbedUrl',
+              type: 'text',
+              label: 'لینک Embed گوگل مپ',
+              defaultValue:
+                'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3434.3312!2d48.287192!3d30.3335186!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMzDCsDIwJzAwLjciTiA0OMKwMTcnMTMuOSJF!5e0!3m2!1sfa!2sir!4v1700000000000',
+            },
+          ],
+        },
+        {
+          label: 'شبکه‌های اجتماعی',
+          fields: [
+            {
+              name: 'instagramUrl',
+              type: 'text',
+              label: 'لینک اینستاگرام',
+              defaultValue: 'https://instagram.com',
+            },
+            {
+              name: 'whatsappUrl',
+              type: 'text',
+              label: 'لینک واتس‌اپ',
+              defaultValue: 'https://wa.me/989120000000',
+            },
+            {
+              name: 'telegramUrl',
+              type: 'text',
+              label: 'لینک تلگرام',
+              defaultValue: 'https://t.me',
+            },
+          ],
+        },
+        {
+          label: 'تصاویر و رسانه سایت',
+          fields: [
+            {
+              name: 'defaultServiceImage',
+              type: 'upload',
+              relationTo: 'media',
+              label: 'تصویر پیش‌فرض خدمات',
+            },
+            {
+              name: 'defaultArticleImage',
+              type: 'upload',
+              relationTo: 'media',
+              label: 'تصویر پیش‌فرض مقالات وبلاگ',
+            },
+            {
+              name: 'loaderPosterImage',
+              type: 'upload',
+              relationTo: 'media',
+              label: 'تصویر جایگزین لوگو در لودینگ',
+            },
+          ],
+        },
+      ],
+    },
+  ],
+}

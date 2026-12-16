@@ -1,8 +1,18 @@
 'use client'
 
 import Link from 'next/link'
+import { usePathname } from 'next/navigation'
 
-export default function NavLink({ href, active, children, onClick, isMobile = false }) {
+export default function NavLink({ href, children, onClick, isMobile = false }) {
+  const pathname = usePathname()
+  
+  // شرط هوشمند برای تشخیص صفحه یا بخش‌های داخلی (#)
+  const active = href.startsWith('#')
+    ? false // برای هش‌ها مدیریت اکتیو بودن با اسکرول انجام میشه
+    : href === '/' 
+      ? pathname === '/' 
+      : pathname.startsWith(href)
+
   // استایل‌های مشترک
   const mobileStyles = `block py-3 px-4 rounded-xl font-medium text-sm transition-all duration-200 text-center mx-auto ${
     active

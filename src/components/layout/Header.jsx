@@ -7,10 +7,15 @@ import NavLink from './NavLink'
 import MobileMenu from './MobileMenu'
 import { NAV_LINKS, NOBAT_URL } from '@/constants/navigation'
 
-export default function Header() {
+export default function Header({ settings }) {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const [activeHash, setActiveHash] = useState('')
   const pathname = usePathname()
+
+  const clinicName = settings?.clinicName || 'دکتر متخصص پوست و مو'
+  const clinicSubtitle = settings?.clinicSubtitle || 'مطب تخصصی زیبایی و لیزر'
+  const nobatUrl = settings?.nobatUrl || NOBAT_URL
+  const nobatButtonText = settings?.nobatButtonText || 'ثبت نوبت اینترنتی'
 
   useEffect(() => {
     setActiveHash(window.location.hash)
@@ -37,15 +42,15 @@ export default function Header() {
 
   return (
     <header className="sticky top-0 z-50 bg-clinic-cream-dark/95 backdrop-blur-md shadow-sm border-none outline-none">
-      <div className="max-w-7xl mx-auto px-4 h-14 min-[907px]:h-20 flex items-center justify-between">
+      <div className="w-full px-4 sm:px-6 lg:px-10 h-14 min-[907px]:h-20 flex items-center justify-between min-[907px]:grid min-[907px]:grid-cols-[1fr_auto_1fr] min-[907px]:gap-4">
         
         {/* لوگو / عنوان */}
-        <Link href="/" className="inline-flex flex-col justify-center group">
+        <Link href="/" className="inline-flex flex-col justify-center group justify-self-start w-fit">
           <span className="text-[13px] sm:text-lg font-bold text-clinic-coffee-text leading-tight group-hover:text-clinic-coffee-dark transition-colors">
-            دکتر متخصص پوست و مو
+            {clinicName}
           </span>
           <span className="text-[9px] sm:text-xs text-clinic-coffee-light font-medium leading-none mt-0.5">
-            مطب تخصصی زیبایی و لیزر
+            {clinicSubtitle}
           </span>
         </Link>
 
@@ -65,7 +70,7 @@ export default function Header() {
         </button>
 
         {/* منوی دسکتاپ */}
-        <nav className="hidden min-[907px]:flex items-center gap-1 lg:gap-2 font-medium text-sm lg:text-base text-clinic-coffee-text">
+        <nav className="hidden min-[907px]:flex items-center justify-center justify-self-center gap-1 lg:gap-2 font-medium text-sm lg:text-base text-clinic-coffee-text">
           {NAV_LINKS.map((link) => (
             <NavLink
               key={link.href}
@@ -80,13 +85,13 @@ export default function Header() {
 
         {/* دکمه دسکتاپ (همراه با انیمیشن درخشش پالس و شاین متحرک) */}
         <a
-          href={NOBAT_URL}
+          href={nobatUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="hidden min-[907px]:inline-flex relative group overflow-hidden bg-clinic-coffee-dark hover:bg-clinic-coffee-darker text-white px-5 py-2.5 rounded-full font-medium text-sm transition-all duration-300 shadow-md shadow-clinic-coffee-dark/20 hover:shadow-lg hover:shadow-clinic-coffee-dark/40 hover:-translate-y-0.5 active:translate-y-0 active:scale-95 animate-pulse hover:animate-none"
+          className="hidden min-[907px]:inline-flex justify-self-end relative group overflow-hidden bg-clinic-coffee-dark hover:bg-clinic-coffee-darker text-white px-5 py-2.5 rounded-full font-medium text-sm transition-all duration-300 shadow-md shadow-clinic-coffee-dark/20 hover:shadow-lg hover:shadow-clinic-coffee-dark/40 hover:-translate-y-0.5 active:translate-y-0 active:scale-95 animate-pulse hover:animate-none"
         >
           <span className="relative z-10 flex items-center gap-2">
-            ثبت نوبت اینترنتی
+            {nobatButtonText}
           </span>
           {/* لایه شاین متحرک */}
           <span className="absolute inset-0 w-full h-full bg-gradient-to-r from-transparent via-white/20 to-transparent transform -skew-x-12 -translate-x-full group-hover:translate-x-full transition-transform duration-1000 ease-out" />
@@ -99,6 +104,8 @@ export default function Header() {
         pathname={pathname}
         onClose={() => setIsMenuOpen(false)}
         onLinkClick={handleLinkClick}
+        nobatUrl={nobatUrl}
+        nobatButtonText={nobatButtonText}
       />
     </header>
   )

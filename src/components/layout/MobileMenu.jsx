@@ -4,15 +4,18 @@ import { usePathname } from 'next/navigation'
 import NavLink from './NavLink'
 import { NAV_LINKS, NOBAT_URL } from '@/constants/navigation'
 
-export default function MobileMenu({ isOpen, activeHash, onClose, onLinkClick }) {
+export default function MobileMenu({
+  isOpen,
+  activeHash,
+  onClose,
+  onLinkClick,
+  nobatUrl = NOBAT_URL,
+  nobatButtonText = 'ثبت نوبت اینترنتی',
+}) {
   const pathname = usePathname()
 
   const isLinkActive = (href) => {
-    // ۱. اگر لینک یک هاش باشد (مثل #services)
-    if (href.startsWith('#')) {
-      return activeHash === href
-    }
-
+    
     // ۲. اگر لینک صفحه اصلی باشد
     if (href === '/') {
       return pathname === '/' && activeHash === ''
@@ -44,13 +47,13 @@ export default function MobileMenu({ isOpen, activeHash, onClose, onLinkClick })
         ))}
 
         <a
-          href={NOBAT_URL}
+          href={nobatUrl}
           target="_blank"
           rel="noopener noreferrer"
           onClick={onClose}
           className="relative overflow-hidden block text-center bg-clinic-coffee-dark hover:bg-clinic-coffee-darker text-white py-3 rounded-xl font-medium text-sm mt-4 shadow-md shadow-clinic-coffee-dark/20 active:scale-95 transition-all duration-200 group animate-pulse hover:animate-none"
         >
-          <span className="relative z-10">ثبت نوبت اینترنتی</span>
+          <span className="relative z-10">{nobatButtonText}</span>
           <span className="absolute inset-0 w-full h-full bg-gradient-to-r from-transparent via-white/20 to-transparent transform -skew-x-12 -translate-x-full group-hover:translate-x-full transition-transform duration-1000 ease-out" />
         </a>
       </div>

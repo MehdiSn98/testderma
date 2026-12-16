@@ -2,8 +2,13 @@
 
 import { useScrollReveal } from '@/hooks/useScrollReveal'
 
-export default function CallToAction() {
+export default function CallToAction({ data, settings }) {
   const [ctaRef, isVisible] = useScrollReveal(0.15)
+  const badge = data?.ctaBadge || 'مشاوره و نوبت‌دهی'
+  const title = data?.ctaTitle || 'جهت دریافت نوبت و مشاوره تماس بگیرید'
+  const subtitle = data?.ctaSubtitle || settings?.workingHours || 'شنبه تا پنجشنبه، ۱۵:۰۰ الی ۲۰:۰۰'
+  const phone = settings?.phone || '061-53230035'
+  const phoneHref = settings?.phoneHref || '06153230035'
 
   return (
     <section
@@ -44,27 +49,27 @@ export default function CallToAction() {
               </span>
 
               <span className="text-[11px] min-[490px]:text-xs font-medium text-clinic-gold-soft">
-                مشاوره و نوبت‌دهی
+                {badge}
               </span>
             </div>
 
             <h2 className="hidden min-[510px]:block text-base sm:text-xl font-bold">
-              جهت دریافت نوبت و مشاوره تماس بگیرید
+              {title}
             </h2>
 
-            <p className="text-[10px] min-[490px]:text-xs text-clinic-gold-soft/80 font-light mt-0.5">
-              شنبه تا پنجشنبه، ۱۵:۰۰ الی ۲۰:۰۰
+            <p className="text-[10px] min-[490px]:text-xs text-clinic-gold-soft font-light mt-0.5">
+              {subtitle}
             </p>
           </div>
         </div>
 
         <div className="z-10 shrink-0">
           <a
-            href="tel:06153230035"
+            href={`tel:${phoneHref}`}
             dir="ltr"
             className="inline-block text-center font-mono text-sm min-[490px]:text-lg sm:text-2xl font-bold tracking-wider bg-white/10 hover:bg-white/20 border border-white/20 hover:border-white/40 px-3 min-[490px]:px-5 sm:px-6 py-2 min-[490px]:py-2.5 sm:py-3 rounded-xl sm:rounded-2xl transition-all duration-300 hover:scale-105 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-black/20 active:scale-95"
           >
-            061-53230035
+            {phone}
           </a>
         </div>
       </div>

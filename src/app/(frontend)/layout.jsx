@@ -1,14 +1,34 @@
 import Header from '@/components/layout/Header'
 import Footer from '@/components/layout/Footer'
+import ScrollHandler from '@/components/layout/scrollHandler'
+import InitialPreloader from '@/components/common/InitialPreloader'
+import { getSiteSettings } from '@/lib/payload'
 import './styles.css'
 
-export default function RootLayout({ children }) {
+export const dynamic = 'force-dynamic'
+
+export async function generateMetadata() {
+  const settings = await getSiteSettings()
+  return {
+    title: {
+      default: `${settings.clinicName} | ${settings.clinicSubtitle}`,
+      template: `%s | ${settings.clinicName}`,
+    },
+    description: settings.footerDescription,
+  }
+}
+
+export default async function RootLayout({ children }) {
+  const settings = await getSiteSettings()
+
   return (
     <html lang="fa" dir="rtl" suppressHydrationWarning>
-      <body className="bg-[#faf6f0] text-[#3b271a] antialiased font-vazir min-h-screen flex flex-col justify-between m-0 p-0">
-        <Header />
+      <body className="bg-[#faf6f0] text-[#3b271a] antialiased font-yekan min-h-screen flex flex-col justify-between m-0 p-0">
+        <InitialPreloader />
+        <ScrollHandler />
+        <Header settings={settings} />
         <main className="flex-grow w-full relative">{children}</main>
-        <Footer />
+        <Footer settings={settings} />
       </body>
     </html>
   )

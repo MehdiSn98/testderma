@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chill White Cat Corner</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background-color: #0088cc; /* Background Blue */
+      font-family: sans-serif;
+      overflow: hidden;
+    }
+
+    /* Cat Container - Fixed to Bottom Left */
+    .cat-container {
+      position: fixed;
+      bottom: 10px;
+      left: 10px;
+      width: 140px;
+      height: 120px;
+      cursor: pointer;
+      z-index: 9999;
+      user-select: none;
+    }
+
+    /* Cat Body Styles */
+    .cat {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transition: all 0.5s ease;
+    }
+
+    /* Sleeping State */
+    .cat.sleeping .head {
+      transform: translate(25px, 45px) rotate(-10deg);
+    }
+    .cat.sleeping .body {
+      border-radius: 50px 50px 25px 25px;
+      width: 110px;
+      height: 65px;
+      top: 40px;
+      left: 15px;
+      animation: breathe 3s infinite ease-in-out;
+    }
+    .cat.sleeping .eye-open { display: none; }
+    .cat.sleeping .eye-closed { display: block; }
+    .cat.sleeping .eye-uwu { display: none; }
+    .cat.sleeping .mouth { display: none; } /* NO LIPS WHEN SLEEPING */
+    .cat.sleeping .zzz-container { display: block !important; } /* FIXED SELECTOR */
+
+    /* Sitting / Awake State */
+    .cat.awake .head {
+      transform: translate(30px, 15px) rotate(0deg);
+    }
+    .cat.awake .body {
+      border-radius: 40px 40px 20px 20px;
+      width: 80px;
+      height: 75px;
+      top: 35px;
+      left: 30px;
+    }
+    .cat.awake .eye-open { display: flex; }
+    .cat.awake .eye-closed { display: none; }
+    .cat.awake .eye-uwu { display: none; }
+    .cat.awake .mouth { display: flex; }
+    .cat.awake .zzz-container { display: none; }
+
+    /* UwU State on Click */
+    .cat.uwu .head {
+      transform: translate(30px, 10px) rotate(-5deg);
+    }
+    .cat.uwu .body {
+      border-radius: 40px 40px 20px 20px;
+      width: 80px;
+      height: 75px;
+      top: 35px;
+      left: 30px;
+    }
+    .cat.uwu .eye-open { display: none; }
+    .cat.uwu .eye-closed { display: none; }
+    .cat.uwu .eye-uwu { display: block; }
+    .cat.uwu .mouth { display: flex; }
+    .cat.uwu .zzz-container { display: none; }
+
+    /* White Cat Styles */
+    .body-shape {
+      position: absolute;
+      background-color: #f4f0ea;
+      transition: all 0.5s ease;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    }
+
+    .head {
+      position: absolute;
+      width: 70px;
+      height: 55px;
+      background-color: #f4f0ea;
+      border-radius: 30px 30px 25px 25px;
+      z-index: 2;
+      transition: transform 0.3s ease;
+    }
+
+    /* Ears */
+    .ear {
+      position: absolute;
+      top: -12px;
+      width: 0;
+      height: 0;
+      border-left: 12px solid transparent;
+      border-right: 12px solid transparent;
+      border-bottom: 20px solid #f4f0ea;
+    }
+    .ear.left { left: 8px; transform: rotate(-15deg); }
+    .ear.right { right: 8px; transform: rotate(15deg); }
+
+    /* Eyes */
+    .eyes {
+      position: absolute;
+      top: 18px;
+      width: 100%;
+      display: flex;
+      justify-content: space-around;
+      padding: 0 12px;
+      box-sizing: border-box;
+    }
+
+    /* CLOSED EYES WHEN SLEEPING */
+    .eye-closed {
+      width: 14px;
+      height: 7px;
+      border-bottom: 3px solid #29b6f6;
+      border-radius: 0 0 50% 50%;
+    }
+
+    /* BLUE EYES WHEN AWAKE */
+    .eye-open {
+      width: 12px;
+      height: 12px;
+      background-color: #29b6f6;
+      border-radius: 50%;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      box-shadow: inset 0 0 2px rgba(0,0,0,0.2);
+    }
+
+    .pupil {
+      width: 4px;
+      height: 4px;
+      background-color: #ffffff;
+      border-radius: 50%;
+      transition: transform 0.1s ease;
+    }
+
+    /* CURVED BLUE EYES FOR PETTING */
+    .eye-uwu {
+      width: 12px;
+      height: 8px;
+      border-bottom: 3px solid #29b6f6;
+      border-radius: 0 0 50% 50%;
+    }
+
+    /* CURVED PINK 'w' LIPS */
+    .mouth {
+      position: absolute;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .mouth-curve {
+      width: 6px;
+      height: 5px;
+      border-bottom: 2.5px solid #ff85a2;
+      border-radius: 0 0 50% 50%;
+      display: inline-block;
+    }
+
+    /* DOUBLE-CURVED (S-CURVE) CAT TAIL */
+    .tail-svg {
+      position: absolute;
+      bottom: 18px;
+      right: 2px;
+      width: 45px;
+      height: 50px;
+      transform-origin: bottom left;
+      animation: tailWag 3.5s infinite ease-in-out;
+      z-index: 1;
+    }
+
+    /* HIGH VISIBILITY WHITE FLOATING Zzz ANIMATION - PLACED INSIDE HEAD */
+    .zzz-container {
+      position: absolute;
+      top: -35px;
+      right: -10px;
+      width: 50px;
+      height: 60px;
+      pointer-events: none;
+      display: none;
+      z-index: 99;
+    }
+
+    .zzz-char {
+      position: absolute;
+      color: #ffffff;
+      font-weight: 900;
+      font-family: 'Arial Black', sans-serif;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5), 0 0 2px #000; /* Extra contrast */
+      opacity: 0;
+      animation: floatZ 3s infinite ease-in-out;
+    }
+
+    .zzz-char:nth-child(1) {
+      font-size: 15px;
+      left: 0px;
+      animation-delay: 0s;
+    }
+
+    .zzz-char:nth-child(2) {
+      font-size: 19px;
+      left: 12px;
+      animation-delay: 0.9s;
+    }
+
+    .zzz-char:nth-child(3) {
+      font-size: 24px;
+      left: 25px;
+      animation-delay: 1.8s;
+    }
+
+    @keyframes floatZ {
+      0% {
+        opacity: 0;
+        transform: translate(0, 15px) scale(0.6);
+      }
+      20% {
+        opacity: 1;
+      }
+      75% {
+        opacity: 0.9;
+      }
+      100% {
+        opacity: 0;
+        transform: translate(15px, -30px) scale(1.2);
+      }
+    }
+
+    @keyframes breathe {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.03, 0.97); }
+    }
+
+    @keyframes tailWag {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(10deg); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- CAT COMPONENT -->
+  <div class="cat-container" id="catContainer">
+    <div class="cat sleeping" id="cat">
+      <div class="head" id="catHead">
+        <!-- WHITE FLOATING Zzz MOVED INSIDE HEAD FOR CORRECT CSS SCOPING -->
+        <div class="zzz-container">
+          <span class="zzz-char">z</span>
+          <span class="zzz-char">z</span>
+          <span class="zzz-char">Z</span>
+        </div>
+
+        <div class="ear left"></div>
+        <div class="ear right"></div>
+        <div class="eyes">
+          <!-- Sleeping eyes (Blue Arcs) -->
+          <div class="eye-closed"></div>
+          <div class="eye-closed"></div>
+          
+          <!-- Awake eyes (Blue Circles looking at mouse) -->
+          <div class="eye-open"><div class="pupil" id="pupilL"></div></div>
+          <div class="eye-open"><div class="pupil" id="pupilR"></div></div>
+
+          <!-- Curved Happy Eyes on Click -->
+          <div class="eye-uwu"></div>
+          <div class="eye-uwu"></div>
+        </div>
+
+        <!-- Smooth Curved Pink 'w' Mouth -->
+        <div class="mouth">
+          <div class="mouth-curve"></div>
+          <div class="mouth-curve"></div>
+        </div>
+      </div>
+      <div class="body body-shape"></div>
+      
+      <!-- S-CURVE DOUBLE-CURVED TAIL (SVG) -->
+      <svg class="tail-svg" viewBox="0 0 50 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M 8 52 C 22 52, 28 32, 18 20 C 12 12, 22 5, 32 8" 
+              stroke="#f4f0ea" 
+              stroke-width="10" 
+              stroke-linecap="round" 
+              stroke-linejoin="round"/>
+      </svg>
+    </div>
+  </div>
+
+  <script>
+    const cat = document.getElementById('cat');
+    const catHead = document.getElementById('catHead');
+    const catContainer = document.getElementById('catContainer');
+    const pupilL = document.getElementById('pupilL');
+    const pupilR = document.getElementById('pupilR');
+
+    let currentState = 'sleeping'; // 'sleeping', 'awake', 'uwu'
+    let petTimeout;
+
+    // 1. Toggle Sleep / Awake randomly
+    function randomBehavior() {
+      if (currentState === 'uwu') return;
+
+      if (Math.random() > 0.3) {
+        setState('sleeping');
+      } else {
+        setState('awake');
+      }
+      
+      const nextChange = Math.floor(Math.random() * 6000) + 6000;
+      setTimeout(randomBehavior, nextChange);
+    }
+
+    function setState(state) {
+      currentState = state;
+      cat.classList.remove('sleeping', 'awake', 'uwu');
+      cat.classList.add(state);
+
+      if (state === 'sleeping') {
+        catHead.style.transform = '';
+        resetPupils();
+      }
+    }
+
+    // 2. Look at Mouse Position ONLY when Awake
+    document.addEventListener('mousemove', (e) => {
+      if (currentState !== 'awake') return;
+
+      const rect = catContainer.getBoundingClientRect();
+      const catX = rect.left + rect.width / 2;
+      const catY = rect.top + rect.height / 2;
+
+      const angle = Math.atan2(e.clientY - catY, e.clientX - catX);
+      
+      const distance = 3;
+      const pupilX = Math.cos(angle) * distance;
+      const pupilY = Math.sin(angle) * distance;
+
+      pupilL.style.transform = `translate(${pupilX}px, ${pupilY}px)`;
+      pupilR.style.transform = `translate(${pupilX}px, ${pupilY}px)`;
+
+      const headDeg = Math.min(Math.max((e.clientX - catX) / 30, -20), 20);
+      catHead.style.transform = `translate(30px, 15px) rotate(${headDeg}deg)`;
+    });
+
+    function resetPupils() {
+      pupilL.style.transform = 'translate(0, 0)';
+      pupilR.style.transform = 'translate(0, 0)';
+    }
+
+    // 3. Click ONLY changes eye/head state (No hearts!)
+    catContainer.addEventListener('click', () => {
+      if (currentState === 'sleeping') {
+        setState('awake');
+      } else {
+        setState('uwu');
+      }
+
+      clearTimeout(petTimeout);
+      petTimeout = setTimeout(() => {
+        setState('sleeping');
+      }, 4000);
+    });
+
+    // Start random behavior
+    setTimeout(randomBehavior, 3000);
+  </script>
+</body>
+</html>

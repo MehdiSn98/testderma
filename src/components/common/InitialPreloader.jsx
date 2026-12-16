@@ -34,8 +34,8 @@ export default function InitialPreloader({ posterSrc = '/images/logo-closed.webp
     document.body.style.overflow = 'hidden'
     document.documentElement.dataset.preloader = 'active'
 
-    // If video is already buffered/cached, start immediately
-    if (videoRef.current && videoRef.current.readyState >= 3) {
+    // If video already has its first frame decoded, start immediately
+    if (videoRef.current && videoRef.current.readyState >= 2) {
       beginAnimation()
     }
 

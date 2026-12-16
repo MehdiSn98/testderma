@@ -52,6 +52,7 @@ export default function ClinicLoader({
             muted
             playsInline
             preload="auto"
+            onLoadedData={handleReady}
             onCanPlay={handleReady}
             onPlaying={handleReady}
             className="w-full h-full object-cover scale-[1.06] pointer-events-none mix-blend-multiply brightness-[1.10] contrast-[1.28] saturate-[0.58]"

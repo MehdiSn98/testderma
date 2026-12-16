@@ -8,9 +8,9 @@ export default function Footer({ settings }) {
     'ارائه جدیدترین خدمات درمانی و زیبایی پوست، مو و لیزر با بهره‌گیری از پیشرفته‌ترین تجهیزات روز دنیا و کادر مجرب.'
   const address =
     settings?.address ||
-    'آبادان - خیابان امیری - خیابان پرویزی - مجتمع دهکده سلامت - طبقه اول'
-  const phone = settings?.phone || '061-53230035'
-  const phoneHref = settings?.phoneHref || '06153230035'
+    'خیابان امیری، خیابان شهریار (پرویزی سابق)، ساختمان آفرینش، روبه روی داروخانه ظرافت فرد، طبقه دوم'
+  const phone = settings?.phone || '0916-635-3599'
+  const phoneHref = settings?.phoneHref || '09166353599'
   const workingHours = settings?.workingHours || 'شنبه تا پنجشنبه: ۱۵:۰۰ الی ۲۰:۰۰'
   const copyrightText =
     settings?.copyrightText ||

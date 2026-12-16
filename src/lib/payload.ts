@@ -37,9 +37,10 @@ export const defaultSiteSettings = {
     'تمامی حقوق مادی و معنوی این وب‌سایت متعلق به مطب تخصصی پوست و مو می‌باشد.',
   nobatUrl: NOBAT_URL,
   nobatButtonText: 'ثبت نوبت اینترنتی',
-  phone: '061-53230035',
-  phoneHref: '06153230035',
-  address: 'آبادان، خیابان امیری، خیابان پرویزی، مجتمع دهکده سلامت، طبقه اول',
+  phone: '0916-635-3599',
+  phoneHref: '09166353599',
+  address:
+    'خیابان امیری، خیابان شهریار (پرویزی سابق)، ساختمان آفرینش، روبه روی داروخانه ظرافت فرد، طبقه دوم',
   workingHours: 'شنبه تا پنجشنبه: ۱۵:۰۰ الی ۲۰:۰۰',
   googleMapsEmbedUrl:
     'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3434.3312!2d48.287192!3d30.3335186!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMzDCsDIwJzAwLjciTiA0OMKwMTcnMTMuOSJF!5e0!3m2!1sfa!2sir!4v1700000000000',

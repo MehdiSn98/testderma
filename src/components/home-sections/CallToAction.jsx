@@ -7,8 +7,8 @@ export default function CallToAction({ data, settings }) {
   const badge = data?.ctaBadge || 'مشاوره و نوبت‌دهی'
   const title = data?.ctaTitle || 'جهت دریافت نوبت و مشاوره تماس بگیرید'
   const subtitle = data?.ctaSubtitle || settings?.workingHours || 'شنبه تا پنجشنبه، ۱۵:۰۰ الی ۲۰:۰۰'
-  const phone = settings?.phone || '061-53230035'
-  const phoneHref = settings?.phoneHref || '06153230035'
+  const phone = settings?.phone || '0916-635-3599'
+  const phoneHref = settings?.phoneHref || '09166353599'
 
   return (
     <section

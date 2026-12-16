@@ -58,7 +58,8 @@ export const SiteSettings: GlobalConfig = {
               name: 'nobatUrl',
               type: 'text',
               label: 'لینک سامانه نوبت‌دهی اینترنتی',
-              defaultValue: 'https://nobat.it/doctor',
+              defaultValue:
+                'https://nobat.ir/doctor/%D8%AF%DA%A9%D8%AA%D8%B1-%D8%B5%D8%AF%DB%8C%D9%82%D9%87-%D8%B3%D9%86%D8%A7%D9%86-%D8%B2%D8%A7%D8%AF%D9%87-%D8%A2%D8%A8%D8%A7%D8%AF%D8%A7%D9%86/dr-34922/',
             },
             {
               name: 'nobatButtonText',
@@ -70,20 +71,20 @@ export const SiteSettings: GlobalConfig = {
               name: 'phone',
               type: 'text',
               label: 'شماره تماس مطب (نمایشی)',
-              defaultValue: '061-53230035',
+              defaultValue: '0916-635-3599',
             },
             {
               name: 'phoneHref',
               type: 'text',
               label: 'شماره تماس بدون خط تیره (برای لینک تماس)',
-              defaultValue: '06153230035',
+              defaultValue: '09166353599',
             },
             {
               name: 'address',
               type: 'textarea',
               label: 'آدرس کامل مطب',
               defaultValue:
-                'آبادان، خیابان امیری، خیابان پرویزی، مجتمع دهکده سلامت، طبقه اول',
+                'خیابان امیری، خیابان شهریار (پرویزی سابق)، ساختمان آفرینش، روبه روی داروخانه ظرافت فرد، طبقه دوم',
             },
             {
               name: 'workingHours',

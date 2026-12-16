@@ -9,12 +9,19 @@ export const dynamic = 'force-dynamic'
 
 export async function generateMetadata() {
   const settings = await getSiteSettings()
+  const iconUrl = `/icons/icon-${settings.theme || 'cream-coffee'}.png?v=${settings.theme || 'cream-coffee'}`
+
   return {
     title: {
       default: `${settings.clinicName} | ${settings.clinicSubtitle}`,
       template: `%s | ${settings.clinicName}`,
     },
     description: settings.footerDescription,
+    icons: {
+      icon: iconUrl,
+      shortcut: iconUrl,
+      apple: `/icons/icon-${settings.theme || 'cream-coffee'}.png`,
+    },
   }
 }
 
@@ -22,7 +29,7 @@ export default async function RootLayout({ children }) {
   const settings = await getSiteSettings()
 
   return (
-    <html lang="fa" dir="rtl" suppressHydrationWarning>
+    <html lang="fa" dir="rtl" data-theme={settings.theme} suppressHydrationWarning>
       <head>
         <link
           rel="preload"
@@ -31,7 +38,7 @@ export default async function RootLayout({ children }) {
         />
         <link rel="preload" as="video" href="/videos/clinic-logo.mp4" type="video/mp4" />
       </head>
-      <body className="bg-[#faf6f0] text-[#3b271a] antialiased font-yekan min-h-screen flex flex-col justify-between m-0 p-0">
+      <body className="bg-clinic-cream-light text-clinic-coffee-dark antialiased font-yekan min-h-screen flex flex-col justify-between m-0 p-0 transition-colors duration-300">
         <InitialPreloader posterSrc={settings.loaderPosterImage} />
         <ScrollHandler />
         <Header settings={settings} />

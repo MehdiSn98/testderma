@@ -1,5 +1,6 @@
 import React from 'react'
 import Link from 'next/link'
+import ThemeSwatches from './ThemeSwatches'
 
 export default function AdminNavBanner() {
   return (
@@ -11,6 +12,8 @@ export default function AdminNavBanner() {
           <div className="clinic-nav-banner__sub">سیستم مدیریت محتوا</div>
         </div>
       </div>
+
+      <ThemeSwatches />
 
       <Link href="/" target="_blank" rel="noopener noreferrer" className="clinic-nav-banner__link">
         مشاهده وب‌سایت ↗

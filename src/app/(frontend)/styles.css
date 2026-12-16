@@ -42,6 +42,159 @@
   --shadow-clinic-hero: 0 0 30px 2px rgba(28, 18, 12, 0.35), 0 0 10px 0 rgba(0, 0, 0, 0.9);
 }
 
+:root {
+  --clinic-skeleton-base: rgba(231, 215, 190, 0.48);
+  --clinic-skeleton-mid: rgba(223, 209, 184, 0.85);
+  --clinic-tagline-fa-base: #3b271a;
+  --clinic-tagline-fa-mid: #a87f52;
+  --clinic-tagline-fa-peak: #ead3ac;
+  --clinic-tagline-en-base: #6b5340;
+  --clinic-tagline-en-mid: #b68e5f;
+  --clinic-aura-inner: rgba(38, 24, 15, 0.07);
+  --clinic-aura-mid: rgba(59, 39, 26, 0.02);
+  --clinic-bg-glow-1: radial-gradient(circle, rgba(235, 220, 200, 0.45) 0%, rgba(245, 237, 226, 0.2) 50%, rgba(255, 255, 255, 0) 75%);
+  --clinic-bg-glow-2: radial-gradient(circle, rgba(228, 210, 186, 0.35) 0%, rgba(248, 244, 237, 0.15) 55%, rgba(255, 255, 255, 0) 75%);
+}
+
+/* پالت جایگزین: سفید صدفی و سرمه‌ای سلطنتی (بدون هیچ رنگ کرم یا قهوه‌ای) */
+:root[data-theme='pearl-navy'] {
+  --color-clinic-cream: #eef2f8;
+  --color-clinic-cream-light: #f6f8fc;
+  --color-clinic-cream-dark: #d4dfee;
+  --color-clinic-cream-hover: #c8d6ea;
+  --color-clinic-cream-card: #9bb6da;
+
+  --color-clinic-coffee-light: #2d496e;
+  --color-clinic-coffee: #0c2345;
+  --color-clinic-coffee-medium: #133666;
+  --color-clinic-coffee-gradient: #0a2042;
+  --color-clinic-coffee-dark: #06162e;
+  --color-clinic-coffee-deep: #040f21;
+  --color-clinic-coffee-darkest: #020914;
+
+  --color-clinic-border: #c1cfe3;
+  --color-clinic-cream-border: #cdd9ea;
+
+  --color-clinic-gold: #7ca1cf;
+  --color-clinic-gold-light: #b8cde8;
+  --color-clinic-gold-soft: #dde8f7;
+
+  --color-clinic-bg-soft: rgb(212 223 238 / 0.5);
+
+  --shadow-clinic-card: 0 0 22px 2px rgba(6, 22, 46, 0.16), 0 0 6px 0 rgba(6, 22, 46, 0.09);
+  --shadow-clinic-hero: 0 0 30px 2px rgba(2, 9, 20, 0.38), 0 0 10px 0 rgba(4, 15, 33, 0.7);
+
+  --clinic-skeleton-base: rgba(204, 216, 234, 0.58);
+  --clinic-skeleton-mid: rgba(183, 202, 228, 0.9);
+  --clinic-tagline-fa-base: #06162e;
+  --clinic-tagline-fa-mid: #275899;
+  --clinic-tagline-fa-peak: #dce8f8;
+  --clinic-tagline-en-base: #2d496e;
+  --clinic-tagline-en-mid: #4e7ab5;
+  --clinic-aura-inner: rgba(6, 22, 46, 0.11);
+  --clinic-aura-mid: rgba(6, 22, 46, 0.03);
+  --clinic-bg-glow-1: radial-gradient(circle, rgba(186, 204, 230, 0.58) 0%, rgba(212, 223, 238, 0.28) 50%, rgba(255, 255, 255, 0) 75%);
+  --clinic-bg-glow-2: radial-gradient(circle, rgba(168, 190, 222, 0.45) 0%, rgba(238, 242, 248, 0.2) 55%, rgba(255, 255, 255, 0) 75%);
+}
+
+.clinic-loader-video {
+  filter: brightness(1.10) contrast(1.28) saturate(0.58);
+}
+
+:root[data-theme='pearl-navy'] .clinic-loader-video {
+  filter: hue-rotate(185deg) brightness(1.14) contrast(1.34) saturate(0.95);
+}
+
+/* پالت ۳: سبز زمردی و سفید نعنایی (پالت پزشکی مدرن) */
+:root[data-theme='emerald-mint'] {
+  --color-clinic-cream: #f2f8f5;
+  --color-clinic-cream-light: #f7fbf9;
+  --color-clinic-cream-dark: #dbece3;
+  --color-clinic-cream-hover: #cde5d9;
+  --color-clinic-cream-card: #98cbb3;
+
+  --color-clinic-coffee-light: #356352;
+  --color-clinic-coffee: #114b37;
+  --color-clinic-coffee-medium: #176148;
+  --color-clinic-coffee-gradient: #0f4734;
+  --color-clinic-coffee-dark: #0a3828;
+  --color-clinic-coffee-deep: #06291d;
+  --color-clinic-coffee-darkest: #031911;
+
+  --color-clinic-border: #c2ded0;
+  --color-clinic-cream-border: #d0e7dc;
+
+  --color-clinic-gold: #4ca884;
+  --color-clinic-gold-light: #9ed6be;
+  --color-clinic-gold-soft: #d6efe4;
+
+  --color-clinic-bg-soft: rgb(219 236 227 / 0.55);
+
+  --shadow-clinic-card: 0 0 22px 2px rgba(10, 56, 40, 0.14), 0 0 6px 0 rgba(10, 56, 40, 0.08);
+  --shadow-clinic-hero: 0 0 30px 2px rgba(3, 25, 17, 0.36), 0 0 10px 0 rgba(6, 41, 29, 0.65);
+
+  --clinic-skeleton-base: rgba(194, 222, 208, 0.55);
+  --clinic-skeleton-mid: rgba(152, 203, 179, 0.85);
+  --clinic-tagline-fa-base: #0a3828;
+  --clinic-tagline-fa-mid: #288563;
+  --clinic-tagline-fa-peak: #d6efe4;
+  --clinic-tagline-en-base: #356352;
+  --clinic-tagline-en-mid: #4ca884;
+  --clinic-aura-inner: rgba(10, 56, 40, 0.1);
+  --clinic-aura-mid: rgba(10, 56, 40, 0.03);
+  --clinic-bg-glow-1: radial-gradient(circle, rgba(167, 214, 192, 0.55) 0%, rgba(219, 236, 227, 0.25) 50%, rgba(255, 255, 255, 0) 75%);
+  --clinic-bg-glow-2: radial-gradient(circle, rgba(152, 203, 179, 0.42) 0%, rgba(242, 248, 245, 0.2) 55%, rgba(255, 255, 255, 0) 75%);
+}
+
+:root[data-theme='emerald-mint'] .clinic-loader-video {
+  filter: hue-rotate(120deg) brightness(1.08) contrast(1.25) saturate(0.85);
+}
+
+/* پالت ۴: صورتی رز و مرواریدی (پالت زیبایی) */
+:root[data-theme='blush-rose'] {
+  --color-clinic-cream: #fdf2f7;
+  --color-clinic-cream-light: #fef7fa;
+  --color-clinic-cream-dark: #f7dbe8;
+  --color-clinic-cream-hover: #f2cde0;
+  --color-clinic-cream-card: #ea9ec2;
+
+  --color-clinic-coffee-light: #8d4365;
+  --color-clinic-coffee: #6e1f44;
+  --color-clinic-coffee-medium: #9c2b5f;
+  --color-clinic-coffee-gradient: #7b1e49;
+  --color-clinic-coffee-dark: #5e1336;
+  --color-clinic-coffee-deep: #430b25;
+  --color-clinic-coffee-darkest: #2b0517;
+
+  --color-clinic-border: #eec6d9;
+  --color-clinic-cream-border: #f4d6e4;
+
+  --color-clinic-gold: #e4639c;
+  --color-clinic-gold-light: #f49ec4;
+  --color-clinic-gold-soft: #fbd6e7;
+
+  --color-clinic-bg-soft: rgb(247 219 232 / 0.55);
+
+  --shadow-clinic-card: 0 0 22px 2px rgba(94, 19, 54, 0.14), 0 0 6px 0 rgba(94, 19, 54, 0.08);
+  --shadow-clinic-hero: 0 0 30px 2px rgba(43, 5, 23, 0.36), 0 0 10px 0 rgba(67, 11, 37, 0.65);
+
+  --clinic-skeleton-base: rgba(242, 205, 224, 0.55);
+  --clinic-skeleton-mid: rgba(234, 158, 194, 0.8);
+  --clinic-tagline-fa-base: #5e1336;
+  --clinic-tagline-fa-mid: #d64f8c;
+  --clinic-tagline-fa-peak: #fbd6e7;
+  --clinic-tagline-en-base: #8d4365;
+  --clinic-tagline-en-mid: #e4639c;
+  --clinic-aura-inner: rgba(94, 19, 54, 0.1);
+  --clinic-aura-mid: rgba(94, 19, 54, 0.03);
+  --clinic-bg-glow-1: radial-gradient(circle, rgba(244, 178, 209, 0.55) 0%, rgba(247, 219, 232, 0.25) 50%, rgba(255, 255, 255, 0) 75%);
+  --clinic-bg-glow-2: radial-gradient(circle, rgba(234, 158, 194, 0.42) 0%, rgba(253, 242, 247, 0.2) 55%, rgba(255, 255, 255, 0) 75%);
+}
+
+:root[data-theme='blush-rose'] .clinic-loader-video {
+  filter: hue-rotate(295deg) brightness(1.08) contrast(1.22) saturate(0.85);
+}
+
 
 body {
   font-family: 'YekanBakh', sans-serif;
@@ -209,9 +362,9 @@ body {
 .clinic-skeleton {
   background: linear-gradient(
     90deg,
-    rgba(231, 215, 190, 0.48) 25%,
-    rgba(223, 209, 184, 0.85) 50%,
-    rgba(231, 215, 190, 0.48) 75%
+    var(--clinic-skeleton-base) 25%,
+    var(--clinic-skeleton-mid) 50%,
+    var(--clinic-skeleton-base) 75%
   );
   background-size: 200% 100%;
   animation: clinic-skeleton-shimmer 1.6s ease-in-out infinite;
@@ -251,13 +404,13 @@ body {
 .animate-tagline-fa {
   background: linear-gradient(
     68deg,
-    #3b271a 0%,
-    #3b271a 36%,
-    #a87f52 45%,
-    #ead3ac 50%,
-    #a87f52 55%,
-    #3b271a 64%,
-    #3b271a 100%
+    var(--clinic-tagline-fa-base) 0%,
+    var(--clinic-tagline-fa-base) 36%,
+    var(--clinic-tagline-fa-mid) 45%,
+    var(--clinic-tagline-fa-peak) 50%,
+    var(--clinic-tagline-fa-mid) 55%,
+    var(--clinic-tagline-fa-base) 64%,
+    var(--clinic-tagline-fa-base) 100%
   );
   background-size: 260% auto;
   background-position: -35% 50%;
@@ -273,13 +426,13 @@ body {
 .animate-tagline-en {
   background: linear-gradient(
     112deg,
-    #6b5340 0%,
-    #6b5340 36%,
-    #b68e5f 45%,
-    #ead3ac 50%,
-    #b68e5f 55%,
-    #6b5340 64%,
-    #6b5340 100%
+    var(--clinic-tagline-en-base) 0%,
+    var(--clinic-tagline-en-base) 36%,
+    var(--clinic-tagline-en-mid) 45%,
+    var(--clinic-tagline-fa-peak) 50%,
+    var(--clinic-tagline-en-mid) 55%,
+    var(--clinic-tagline-en-base) 64%,
+    var(--clinic-tagline-en-base) 100%
   );
   background-size: 260% auto;
   background-position: 125% 50%;

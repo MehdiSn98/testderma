@@ -51,14 +51,14 @@ export default function ArticlesList({ articles }) {
               transitionDelay: `${Math.min(index * 25, 100)}ms`,
               willChange: 'transform, opacity',
             }}
-            className={`bg-clinic-cream-hover/40 hover:bg-[#f5ebd9] border border-[#3b271a]/10 rounded-2xl p-3 sm:p-4 flex items-center gap-3 sm:gap-5 shadow-sm hover:shadow-md transition-all duration-300 ease-out overflow-hidden ${
+            className={`bg-clinic-cream-hover/40 hover:bg-clinic-cream-dark/70 border border-clinic-border rounded-2xl p-3 sm:p-4 flex items-center gap-3 sm:gap-5 shadow-sm hover:shadow-md transition-all duration-300 ease-out overflow-hidden ${
               isVisible
                 ? 'opacity-100 translate-y-0'
                 : 'opacity-0 translate-y-2 pointer-events-none'
             }`}
           >
             {/* عکس کوچک سمت راست */}
-            <div className="relative w-24 h-20 sm:w-40 sm:h-28 flex-shrink-0 rounded-xl overflow-hidden border border-[#3b271a]/10 bg-[#faf6f0]">
+            <div className="relative w-24 h-20 sm:w-40 sm:h-28 flex-shrink-0 rounded-xl overflow-hidden border border-clinic-border bg-clinic-cream-light">
               <ImageWithSkeleton
                 src={article.thumbnail}
                 alt={article.title}
@@ -72,19 +72,19 @@ export default function ArticlesList({ articles }) {
             {/* جزئیات سمت چپ */}
             <div className="flex flex-col justify-between flex-grow min-w-0 h-full">
               <div>
-                <div className="flex items-center gap-2 text-[10px] sm:text-xs text-[#735741] mb-1">
+                <div className="flex items-center gap-2 text-[10px] sm:text-xs text-clinic-coffee-light mb-1">
                   <span>{article.date}</span>
                   <span>•</span>
-                  <span className="font-medium text-[#3b271a]">
+                  <span className="font-medium text-clinic-coffee-dark">
                     {CATEGORY_LABELS[article.category] || 'مقاله تخصصی'}
                   </span>
                 </div>
 
-                <h2 className="text-xs sm:text-base font-bold text-[#3b271a] line-clamp-2 sm:line-clamp-1 leading-snug sm:leading-normal break-words mb-1">
+                <h2 className="text-xs sm:text-base font-bold text-clinic-coffee-dark line-clamp-2 sm:line-clamp-1 leading-snug sm:leading-normal break-words mb-1">
                   {article.title}
                 </h2>
 
-                <p className="hidden sm:block text-xs text-[#735741] line-clamp-1 break-words mb-2">
+                <p className="hidden sm:block text-xs text-clinic-coffee-light line-clamp-1 break-words mb-2">
                   {article.excerpt}
                 </p>
               </div>
@@ -92,7 +92,7 @@ export default function ArticlesList({ articles }) {
               <div className="flex justify-end mt-1">
                 <Link
                   href={`/articles/${article.slug}`}
-                  className="inline-flex items-center gap-1 sm:gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-xl text-[10px] sm:text-xs font-semibold bg-[#3b271a] text-[#faf6f0] hover:bg-[#523725] transition-colors whitespace-nowrap shadow-sm"
+                  className="inline-flex items-center gap-1 sm:gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-xl text-[10px] sm:text-xs font-semibold bg-clinic-coffee-dark text-clinic-cream-light hover:bg-clinic-coffee-deep transition-colors whitespace-nowrap shadow-sm"
                 >
                   مطالعه مطلب
                   <span className="text-[10px] sm:text-xs">←</span>

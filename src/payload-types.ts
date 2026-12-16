@@ -625,6 +625,7 @@ export interface HomePage {
  */
 export interface SiteSetting {
   id: number;
+  theme: 'cream-coffee' | 'pearl-navy' | 'emerald-mint' | 'blush-rose';
   clinicName: string;
   clinicSubtitle?: string | null;
   footerTitle?: string | null;
@@ -683,6 +684,7 @@ export interface HomePageSelect<T extends boolean = true> {
  * via the `definition` "site-settings_select".
  */
 export interface SiteSettingsSelect<T extends boolean = true> {
+  theme?: T;
   clinicName?: T;
   clinicSubtitle?: T;
   footerTitle?: T;

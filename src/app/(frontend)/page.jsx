@@ -13,12 +13,12 @@ export default async function HomePage() {
   ])
 
   return (
-    <div className="relative w-full space-y-8 sm:space-y-16 lg:space-y-20 m-0 p-0">
+    <div className="relative w-full flow-root space-y-8 sm:space-y-16 lg:space-y-20 m-0 p-0">
       {/* بکگراند لبه به لبه کل ارتفاع و عرض رو کاور می‌کنه */}
       <MedicalBackground />
 
       {/* ۱. اسلایدر اصلی */}
-      <div className="mx-auto pt-4 sm:pt-8 sm:mb-24 mt-5">
+      <div className="mx-auto pt-6 sm:pt-10 sm:mb-24">
         <HeroSlider slides={heroServices} />
       </div>
 

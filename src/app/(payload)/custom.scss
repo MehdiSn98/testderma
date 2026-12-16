@@ -1,4 +1,4 @@
-@font-face {
+﻿@font-face {
   font-family: 'YekanBakh';
   src: url('/fonts/YekanBakh-Regular.woff2') format('woff2');
   font-weight: 100 900;
@@ -6,12 +6,14 @@
   font-display: swap;
 }
 
+/* ==========================================================================
+   1. Default Theme: Cream / Coffee / Gold Glassmorphism
+   ========================================================================== */
 :root,
 html[data-theme='light'] {
   --font-body: 'YekanBakh', system-ui, -apple-system, sans-serif;
   --font-serif: 'YekanBakh', system-ui, -apple-system, sans-serif;
 
-  /* Clinic Cream / Coffee / Gold Palette */
   --theme-bg: #faf6f0;
   --theme-text: #3b271a;
   --theme-input-bg: #ffffff;
@@ -68,6 +70,54 @@ html[data-theme='dark'] {
   --theme-elevation-1000: #faf6f0;
 }
 
+/* ==========================================================================
+   2. Alternate Theme: Pearl White & Royal Navy Glassmorphism
+   ========================================================================== */
+html:has(body[data-clinic-theme='pearl-navy']),
+html[data-theme='light']:has(body[data-clinic-theme='pearl-navy']) {
+  --theme-bg: #eef3fa;
+  --theme-text: #071936;
+  --theme-input-bg: #ffffff;
+  --theme-border-color: #c5d4e8;
+
+  --theme-elevation-0: #ffffff;
+  --theme-elevation-50: #f4f7fc;
+  --theme-elevation-100: #e7eff9;
+  --theme-elevation-150: #d6e2f2;
+  --theme-elevation-200: #c5d4e8;
+  --theme-elevation-250: #aec2de;
+  --theme-elevation-300: #8ba8cf;
+  --theme-elevation-400: #5c7fae;
+  --theme-elevation-500: #3a5d8c;
+  --theme-elevation-600: #224472;
+  --theme-elevation-700: #14325c;
+  --theme-elevation-800: #0c2345;
+  --theme-elevation-900: #071936;
+  --theme-elevation-1000: #030e21;
+}
+
+html[data-theme='dark']:has(body[data-clinic-theme='pearl-navy']) {
+  --theme-bg: #051329;
+  --theme-text: #f4f7fc;
+  --theme-input-bg: #0a1f3d;
+  --theme-border-color: rgba(174, 194, 222, 0.25);
+
+  --theme-elevation-0: #051329;
+  --theme-elevation-50: #0a1f3d;
+  --theme-elevation-100: #0f2950;
+  --theme-elevation-150: #163666;
+  --theme-elevation-200: #1e457d;
+  --theme-elevation-250: #2b5694;
+  --theme-elevation-300: #3e6cb0;
+  --theme-elevation-400: #6089c4;
+  --theme-elevation-500: #8ba8cf;
+  --theme-elevation-600: #aec2de;
+  --theme-elevation-700: #c5d4e8;
+  --theme-elevation-800: #e7eff9;
+  --theme-elevation-900: #f4f7fc;
+  --theme-elevation-1000: #ffffff;
+}
+
 html,
 body,
 input,
@@ -77,13 +127,12 @@ button {
   font-family: 'YekanBakh', system-ui, -apple-system, sans-serif;
 }
 
-/* Force clean Persian RTL layout across admin */
 html[dir='rtl'] {
   direction: rtl;
   text-align: right;
 }
 
-/* Rich layered ambient backdrop for full glassmorphism */
+/* Ambient Backdrops */
 body {
   background-color: var(--theme-bg);
   background-image:
@@ -102,10 +151,122 @@ html[data-theme='dark'] body {
     radial-gradient(480px circle at 18% 85%, rgba(90, 59, 38, 0.24), transparent 60%);
 }
 
-/* Sidebar RTL menu polish */
+html:has(body[data-clinic-theme='pearl-navy']) body {
+  background-image:
+    radial-gradient(620px circle at 10% 10%, rgba(20, 56, 110, 0.22), transparent 60%),
+    radial-gradient(540px circle at 88% 16%, rgba(124, 161, 207, 0.32), transparent 58%),
+    radial-gradient(640px circle at 78% 85%, rgba(12, 35, 69, 0.18), transparent 62%),
+    radial-gradient(480px circle at 20% 82%, rgba(212, 223, 238, 0.55), transparent 60%);
+}
+
+html[data-theme='dark']:has(body[data-clinic-theme='pearl-navy']) body {
+  background-image:
+    radial-gradient(620px circle at 12% 12%, rgba(43, 86, 148, 0.35), transparent 58%),
+    radial-gradient(520px circle at 85% 20%, rgba(124, 161, 207, 0.2), transparent 60%),
+    radial-gradient(640px circle at 75% 85%, rgba(20, 50, 92, 0.35), transparent 62%),
+    radial-gradient(480px circle at 18% 85%, rgba(10, 31, 61, 0.4), transparent 60%);
+}
+
+/* Admin Logo & Icon */
+.clinic-admin-logo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  text-align: center;
+  font-family: 'YekanBakh', sans-serif;
+}
+
+.clinic-admin-logo__badge {
+  width: 60px;
+  height: 60px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #3b271a 0%, #6b4a32 100%);
+  color: #faf6f0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  box-shadow: 0 8px 20px rgba(59, 39, 26, 0.25);
+  border: 1px solid rgba(216, 181, 138, 0.45);
+}
+
+.clinic-admin-logo__title {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--theme-text);
+}
+
+.clinic-admin-logo__subtitle {
+  font-size: 12px;
+  opacity: 0.78;
+}
+
+html:has(body[data-clinic-theme='pearl-navy']) .clinic-admin-logo__badge {
+  background: linear-gradient(135deg, #071936 0%, #14386e 100%);
+  color: #f4f7fc;
+  box-shadow: 0 10px 24px rgba(7, 25, 54, 0.28);
+  border-color: rgba(174, 194, 222, 0.55);
+}
+
+.clinic-admin-icon {
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  background: #faf6f0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  flex-shrink: 0;
+  border: 1px solid rgba(216, 181, 138, 0.7);
+  box-shadow: 0 2px 6px rgba(59, 39, 26, 0.15);
+}
+
+.clinic-admin-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+html:has(body[data-clinic-theme='pearl-navy']) .clinic-admin-icon {
+  background: #f4f7fc;
+  border-color: rgba(140, 168, 207, 0.75);
+  box-shadow: 0 2px 6px rgba(7, 25, 54, 0.2);
+}
+
+html:has(body[data-clinic-theme='pearl-navy']) .clinic-admin-icon img {
+  filter: hue-rotate(185deg) contrast(1.2);
+}
+
+/* Sidebar RTL menu */
 .nav {
   direction: rtl;
   text-align: right;
+  background: rgba(250, 246, 240, 0.52);
+  backdrop-filter: blur(24px) saturate(165%);
+  -webkit-backdrop-filter: blur(24px) saturate(165%);
+  border-inline-end: 1px solid rgba(216, 181, 138, 0.36);
+  box-shadow: inset 1px 0 0 rgba(255, 255, 255, 0.55);
+}
+
+html[data-theme='dark'] .nav {
+  background: rgba(28, 18, 12, 0.58);
+  border-inline-end-color: rgba(216, 181, 138, 0.22);
+  box-shadow: none;
+}
+
+html:has(body[data-clinic-theme='pearl-navy']) .nav {
+  background: rgba(244, 247, 252, 0.62);
+  border-inline-end-color: rgba(174, 194, 222, 0.5);
+  box-shadow: inset 1px 0 0 rgba(255, 255, 255, 0.7);
+}
+
+html[data-theme='dark']:has(body[data-clinic-theme='pearl-navy']) .nav {
+  background: rgba(5, 19, 41, 0.68);
+  border-inline-end-color: rgba(174, 194, 222, 0.22);
+  box-shadow: none;
 }
 
 .nav__wrap {
@@ -137,6 +298,32 @@ html[data-theme='dark'] body {
 html[data-theme='dark'] .nav__link:hover {
   background: rgba(250, 246, 240, 0.08);
   border-color: rgba(216, 181, 138, 0.25);
+}
+
+html:has(body[data-clinic-theme='pearl-navy']) .nav__link:hover {
+  background: rgba(255, 255, 255, 0.6);
+  border-color: rgba(124, 161, 207, 0.45);
+}
+
+html[data-theme='dark']:has(body[data-clinic-theme='pearl-navy']) .nav__link:hover {
+  background: rgba(244, 247, 252, 0.09);
+  border-color: rgba(174, 194, 222, 0.28);
+}
+
+.nav__link--active,
+.nav__link[aria-current='page'] {
+  background: linear-gradient(135deg, rgba(59, 39, 26, 0.92) 0%, rgba(90, 59, 38, 0.92) 100%);
+  color: #faf6f0 !important;
+  border-color: rgba(216, 181, 138, 0.45);
+  box-shadow: 0 8px 20px rgba(59, 39, 26, 0.24);
+}
+
+html:has(body[data-clinic-theme='pearl-navy']) .nav__link--active,
+html:has(body[data-clinic-theme='pearl-navy']) .nav__link[aria-current='page'] {
+  background: linear-gradient(135deg, rgba(7, 25, 54, 0.94) 0%, rgba(20, 56, 110, 0.94) 100%);
+  color: #f4f7fc !important;
+  border-color: rgba(174, 194, 222, 0.55);
+  box-shadow: 0 8px 20px rgba(7, 25, 54, 0.24);
 }
 
 .nav__link-indicator {
@@ -207,7 +394,36 @@ html[data-theme='dark'] .nav__link:hover {
   background: rgba(250, 246, 240, 0.22);
 }
 
-/* Keep technical LTR fields (slugs, URLs, emails, phones) readable */
+html:has(body[data-clinic-theme='pearl-navy']) .clinic-nav-banner {
+  background: linear-gradient(135deg, #071936 0%, #14386e 100%);
+  color: #f4f7fc;
+  border-color: rgba(174, 194, 222, 0.45);
+  box-shadow: 0 8px 22px rgba(7, 25, 54, 0.22);
+}
+
+html:has(body[data-clinic-theme='pearl-navy']) .clinic-nav-banner__icon {
+  background: rgba(244, 247, 252, 0.15);
+}
+
+html:has(body[data-clinic-theme='pearl-navy']) .clinic-nav-banner__name {
+  color: #f4f7fc;
+}
+
+html:has(body[data-clinic-theme='pearl-navy']) .clinic-nav-banner__sub {
+  color: rgba(214, 226, 242, 0.85);
+}
+
+html:has(body[data-clinic-theme='pearl-navy']) .clinic-nav-banner__link {
+  background: rgba(244, 247, 252, 0.14);
+  color: #f4f7fc !important;
+  border-color: rgba(214, 226, 242, 0.3);
+}
+
+html:has(body[data-clinic-theme='pearl-navy']) .clinic-nav-banner__link:hover {
+  background: rgba(244, 247, 252, 0.24);
+}
+
+/* Keep technical LTR fields readable */
 input[name='slug'],
 input[name='email'],
 input[name='videoUrl'],
@@ -222,7 +438,6 @@ input[name='phoneHref'] {
   text-align: left;
 }
 
-/* Lexical rich text editor RTL support */
 .rich-text-lexical .ContentEditable__root {
   direction: rtl;
   text-align: right;
@@ -230,7 +445,6 @@ input[name='phoneHref'] {
   line-height: 1.9;
 }
 
-/* Tables & dashboard cards RTL readability */
 .table th,
 .table td {
   text-align: right;
@@ -240,7 +454,7 @@ input[name='phoneHref'] {
   font-weight: 700;
 }
 
-/* Full Glassmorphic Cards */
+/* Glassmorphic Cards */
 .card {
   border-radius: 20px;
   border: 1px solid rgba(255, 255, 255, 0.6);
@@ -277,7 +491,35 @@ html[data-theme='dark'] .card:hover {
   border-color: rgba(216, 181, 138, 0.5);
 }
 
-/* Header & Sidebar Full Glassmorphism */
+html:has(body[data-clinic-theme='pearl-navy']) .card {
+  border-color: rgba(255, 255, 255, 0.78);
+  background: rgba(255, 255, 255, 0.58);
+  box-shadow:
+    0 10px 32px rgba(7, 25, 54, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    inset 0 -1px 0 rgba(174, 194, 222, 0.28);
+}
+
+html:has(body[data-clinic-theme='pearl-navy']) .card:hover {
+  background: rgba(255, 255, 255, 0.76);
+  border-color: rgba(124, 161, 207, 0.75);
+  box-shadow:
+    0 18px 40px rgba(7, 25, 54, 0.14),
+    0 0 0 1px rgba(174, 194, 222, 0.45),
+    inset 0 1px 0 #ffffff;
+}
+
+html[data-theme='dark']:has(body[data-clinic-theme='pearl-navy']) .card {
+  background: rgba(10, 31, 61, 0.62);
+  border-color: rgba(174, 194, 222, 0.24);
+}
+
+html[data-theme='dark']:has(body[data-clinic-theme='pearl-navy']) .card:hover {
+  background: rgba(15, 41, 80, 0.74);
+  border-color: rgba(174, 194, 222, 0.45);
+}
+
+/* Header */
 .app-header {
   background: rgba(250, 246, 240, 0.56);
   backdrop-filter: blur(22px) saturate(160%);
@@ -291,6 +533,17 @@ html[data-theme='dark'] .app-header {
   border-bottom-color: rgba(216, 181, 138, 0.22);
 }
 
+html:has(body[data-clinic-theme='pearl-navy']) .app-header {
+  background: rgba(238, 243, 250, 0.68);
+  border-bottom-color: rgba(174, 194, 222, 0.45);
+  box-shadow: 0 4px 20px rgba(7, 25, 54, 0.06);
+}
+
+html[data-theme='dark']:has(body[data-clinic-theme='pearl-navy']) .app-header {
+  background: rgba(5, 19, 41, 0.72);
+  border-bottom-color: rgba(174, 194, 222, 0.2);
+}
+
 .step-nav__home {
   width: auto !important;
   height: auto !important;
@@ -299,29 +552,7 @@ html[data-theme='dark'] .app-header {
   align-items: center !important;
 }
 
-.nav {
-  background: rgba(250, 246, 240, 0.52);
-  backdrop-filter: blur(24px) saturate(165%);
-  -webkit-backdrop-filter: blur(24px) saturate(165%);
-  border-inline-end: 1px solid rgba(216, 181, 138, 0.36);
-  box-shadow: inset 1px 0 0 rgba(255, 255, 255, 0.55);
-}
-
-html[data-theme='dark'] .nav {
-  background: rgba(28, 18, 12, 0.58);
-  border-inline-end-color: rgba(216, 181, 138, 0.22);
-  box-shadow: none;
-}
-
-.nav__link--active,
-.nav__link[aria-current='page'] {
-  background: linear-gradient(135deg, rgba(59, 39, 26, 0.92) 0%, rgba(90, 59, 38, 0.92) 100%);
-  color: #faf6f0 !important;
-  border-color: rgba(216, 181, 138, 0.45);
-  box-shadow: 0 8px 20px rgba(59, 39, 26, 0.24);
-}
-
-/* Glassmorphic Document Header, Sidebars & Drawers */
+/* Document Header, Sidebars & Drawers */
 .doc-header,
 .document-fields__sidebar,
 .drawer__content,
@@ -338,6 +569,22 @@ html[data-theme='dark'] .drawer__content,
 html[data-theme='dark'] .popup__content {
   background: rgba(38, 24, 15, 0.62) !important;
   border-color: rgba(216, 181, 138, 0.24) !important;
+}
+
+html:has(body[data-clinic-theme='pearl-navy']) .doc-header,
+html:has(body[data-clinic-theme='pearl-navy']) .document-fields__sidebar,
+html:has(body[data-clinic-theme='pearl-navy']) .drawer__content,
+html:has(body[data-clinic-theme='pearl-navy']) .popup__content {
+  background: rgba(255, 255, 255, 0.64) !important;
+  border-color: rgba(174, 194, 222, 0.48) !important;
+}
+
+html[data-theme='dark']:has(body[data-clinic-theme='pearl-navy']) .doc-header,
+html[data-theme='dark']:has(body[data-clinic-theme='pearl-navy']) .document-fields__sidebar,
+html[data-theme='dark']:has(body[data-clinic-theme='pearl-navy']) .drawer__content,
+html[data-theme='dark']:has(body[data-clinic-theme='pearl-navy']) .popup__content {
+  background: rgba(10, 31, 61, 0.72) !important;
+  border-color: rgba(174, 194, 222, 0.24) !important;
 }
 
 .doc-header {
@@ -366,7 +613,14 @@ html[data-theme='dark'] .popup__content {
   background: var(--theme-elevation-50);
 }
 
-/* Inputs & Form Controls (Glassmorphic) */
+html:has(body[data-clinic-theme='pearl-navy']) .btn--style-primary {
+  background: linear-gradient(135deg, #071936 0%, #14386e 100%);
+  color: #f4f7fc;
+  border-color: rgba(174, 194, 222, 0.45);
+  box-shadow: 0 6px 16px rgba(7, 25, 54, 0.2);
+}
+
+/* Inputs & Form Controls */
 .field-type input:not([type='checkbox']):not([type='radio']),
 .field-type textarea,
 .rs__control,
@@ -393,6 +647,29 @@ html[data-theme='dark'] .rs__menu {
   box-shadow: 0 0 0 3px rgba(205, 169, 120, 0.25);
 }
 
+html:has(body[data-clinic-theme='pearl-navy']) .field-type input:not([type='checkbox']):not([type='radio']),
+html:has(body[data-clinic-theme='pearl-navy']) .field-type textarea,
+html:has(body[data-clinic-theme='pearl-navy']) .rs__control,
+html:has(body[data-clinic-theme='pearl-navy']) .rs__menu {
+  border-color: rgba(174, 194, 222, 0.6) !important;
+  background: rgba(255, 255, 255, 0.72) !important;
+}
+
+html[data-theme='dark']:has(body[data-clinic-theme='pearl-navy']) .field-type input:not([type='checkbox']):not([type='radio']),
+html[data-theme='dark']:has(body[data-clinic-theme='pearl-navy']) .field-type textarea,
+html[data-theme='dark']:has(body[data-clinic-theme='pearl-navy']) .rs__control,
+html[data-theme='dark']:has(body[data-clinic-theme='pearl-navy']) .rs__menu {
+  background: rgba(10, 31, 61, 0.72) !important;
+  border-color: rgba(174, 194, 222, 0.25) !important;
+}
+
+html:has(body[data-clinic-theme='pearl-navy']) .field-type input:not([type='checkbox']):not([type='radio']):focus,
+html:has(body[data-clinic-theme='pearl-navy']) .field-type textarea:focus {
+  border-color: #5c7fae !important;
+  background: rgba(255, 255, 255, 0.92) !important;
+  box-shadow: 0 0 0 3px rgba(124, 161, 207, 0.28);
+}
+
 /* Login & First User Glass Card */
 .login__form,
 .create-first-user__form {
@@ -413,6 +690,21 @@ html[data-theme='dark'] .create-first-user__form {
   border-color: rgba(216, 181, 138, 0.3);
 }
 
+html:has(body[data-clinic-theme='pearl-navy']) .login__form,
+html:has(body[data-clinic-theme='pearl-navy']) .create-first-user__form {
+  background: rgba(255, 255, 255, 0.64);
+  border-color: rgba(255, 255, 255, 0.85);
+  box-shadow:
+    0 24px 50px rgba(7, 25, 54, 0.16),
+    inset 0 1px 0 #ffffff;
+}
+
+html[data-theme='dark']:has(body[data-clinic-theme='pearl-navy']) .login__form,
+html[data-theme='dark']:has(body[data-clinic-theme='pearl-navy']) .create-first-user__form {
+  background: rgba(10, 31, 61, 0.72);
+  border-color: rgba(174, 194, 222, 0.25);
+}
+
 /* Tables & Pills */
 .table table {
   background: rgba(255, 255, 255, 0.52);
@@ -431,6 +723,416 @@ html[data-theme='dark'] .table table {
   border-color: rgba(216, 181, 138, 0.25);
 }
 
+html:has(body[data-clinic-theme='pearl-navy']) .table table {
+  background: rgba(255, 255, 255, 0.62);
+  border-color: rgba(255, 255, 255, 0.78);
+  box-shadow:
+    0 10px 30px rgba(7, 25, 54, 0.08),
+    inset 0 1px 0 #ffffff;
+}
+
+html[data-theme='dark']:has(body[data-clinic-theme='pearl-navy']) .table table {
+  background: rgba(10, 31, 61, 0.65);
+  border-color: rgba(174, 194, 222, 0.24);
+}
+
 .pill {
   border-radius: 999px;
+}
+
+/* ==========================================================================
+   3. Theme 3: Emerald Mint Glassmorphism (Dark Forest Green & Mint Pearl)
+   ========================================================================== */
+html:has(body[data-clinic-theme='emerald-mint']),
+html[data-theme='light']:has(body[data-clinic-theme='emerald-mint']) {
+  --theme-bg: #e7f2ec;
+  --theme-text: #093324;
+  --theme-input-bg: #ffffff;
+  --theme-border-color: #b4d6c4;
+
+  --theme-elevation-0: #ffffff;
+  --theme-elevation-50: #f4faf7;
+  --theme-elevation-100: #e5f2eb;
+  --theme-elevation-150: #d1e7db;
+  --theme-elevation-200: #b4d6c4;
+  --theme-elevation-250: #95c4ac;
+  --theme-elevation-300: #6daa8d;
+  --theme-elevation-400: #3d8766;
+  --theme-elevation-500: #226649;
+  --theme-elevation-600: #144f38;
+  --theme-elevation-700: #0d3e2b;
+  --theme-elevation-800: #093324;
+  --theme-elevation-900: #052217;
+  --theme-elevation-1000: #02140d;
+}
+
+html[data-theme='dark']:has(body[data-clinic-theme='emerald-mint']) {
+  --theme-bg: #041d14;
+  --theme-text: #eef7f2;
+  --theme-input-bg: #082b1e;
+  --theme-border-color: rgba(152, 203, 179, 0.25);
+
+  --theme-elevation-0: #041d14;
+  --theme-elevation-50: #082b1e;
+  --theme-elevation-100: #0c3828;
+  --theme-elevation-150: #124834;
+  --theme-elevation-200: #185941;
+  --theme-elevation-250: #226b50;
+  --theme-elevation-300: #328264;
+  --theme-elevation-400: #4ca884;
+  --theme-elevation-500: #78bfa2;
+  --theme-elevation-600: #9ed6be;
+  --theme-elevation-700: #c2ded0;
+  --theme-elevation-800: #dbece3;
+  --theme-elevation-900: #eef7f2;
+  --theme-elevation-1000: #ffffff;
+}
+
+html:has(body[data-clinic-theme='emerald-mint']) body {
+  background-image:
+    radial-gradient(640px circle at 10% 10%, rgba(10, 56, 40, 0.28), transparent 60%),
+    radial-gradient(540px circle at 88% 16%, rgba(46, 117, 88, 0.28), transparent 58%),
+    radial-gradient(660px circle at 78% 85%, rgba(6, 41, 29, 0.22), transparent 62%),
+    radial-gradient(480px circle at 20% 82%, rgba(152, 203, 179, 0.42), transparent 60%);
+}
+
+html:has(body[data-clinic-theme='emerald-mint']) .clinic-admin-logo__badge,
+html:has(body[data-clinic-theme='emerald-mint']) .btn--style-primary {
+  background: linear-gradient(135deg, #072c1f 0%, #14563e 100%) !important;
+  color: #f4faf7 !important;
+  border-color: rgba(158, 214, 190, 0.5) !important;
+}
+
+html:has(body[data-clinic-theme='emerald-mint']) .clinic-admin-icon {
+  background: #f4faf7;
+  border-color: rgba(76, 168, 132, 0.75);
+}
+
+html:has(body[data-clinic-theme='emerald-mint']) .clinic-admin-icon img {
+  filter: hue-rotate(120deg) contrast(1.18);
+}
+
+/* Deep Forest Green Sidebar & Header */
+html:has(body[data-clinic-theme='emerald-mint']) .nav,
+html:has(body[data-clinic-theme='emerald-mint']) .app-header {
+  background: rgba(7, 44, 31, 0.88);
+  border-color: rgba(158, 214, 190, 0.25);
+  color: #eef7f2;
+}
+
+html:has(body[data-clinic-theme='emerald-mint']) .nav .nav-group__label,
+html:has(body[data-clinic-theme='emerald-mint']) .nav .nav__link,
+html:has(body[data-clinic-theme='emerald-mint']) .app-header a,
+html:has(body[data-clinic-theme='emerald-mint']) .app-header button,
+html:has(body[data-clinic-theme='emerald-mint']) .app-header span {
+  color: #eef7f2;
+}
+
+html:has(body[data-clinic-theme='emerald-mint']) .nav .nav__link:hover {
+  background: rgba(238, 247, 242, 0.14);
+  border-color: rgba(158, 214, 190, 0.35);
+}
+
+html:has(body[data-clinic-theme='emerald-mint']) .nav .nav__link--active,
+html:has(body[data-clinic-theme='emerald-mint']) .nav .nav__link[aria-current='page'] {
+  background: linear-gradient(135deg, #f4faf7 0%, #d5e9df 100%) !important;
+  color: #072c1f !important;
+  font-weight: 700;
+  border-color: rgba(255, 255, 255, 0.85) !important;
+}
+
+html:has(body[data-clinic-theme='emerald-mint']) .clinic-nav-banner {
+  background: linear-gradient(135deg, rgba(244, 250, 247, 0.96) 0%, rgba(213, 233, 223, 0.92) 100%);
+  color: #072c1f;
+  border-color: rgba(255, 255, 255, 0.9);
+}
+
+html:has(body[data-clinic-theme='emerald-mint']) .clinic-nav-banner__icon {
+  background: linear-gradient(135deg, #072c1f 0%, #14563e 100%);
+  color: #f4faf7;
+}
+
+html:has(body[data-clinic-theme='emerald-mint']) .clinic-nav-banner__name {
+  color: #072c1f;
+}
+
+html:has(body[data-clinic-theme='emerald-mint']) .clinic-nav-banner__sub {
+  color: #2e7558;
+}
+
+html:has(body[data-clinic-theme='emerald-mint']) .clinic-nav-banner__link {
+  background: linear-gradient(135deg, #072c1f 0%, #14563e 100%);
+  color: #f4faf7 !important;
+  border-color: rgba(158, 214, 190, 0.45);
+}
+
+html:has(body[data-clinic-theme='emerald-mint']) .card,
+html:has(body[data-clinic-theme='emerald-mint']) .doc-header,
+html:has(body[data-clinic-theme='emerald-mint']) .document-fields__sidebar,
+html:has(body[data-clinic-theme='emerald-mint']) .drawer__content,
+html:has(body[data-clinic-theme='emerald-mint']) .popup__content,
+html:has(body[data-clinic-theme='emerald-mint']) .login__form,
+html:has(body[data-clinic-theme='emerald-mint']) .create-first-user__form,
+html:has(body[data-clinic-theme='emerald-mint']) .table table {
+  background: rgba(255, 255, 255, 0.68) !important;
+  border-color: rgba(158, 214, 190, 0.55) !important;
+}
+
+html:has(body[data-clinic-theme='emerald-mint']) .card:hover {
+  background: rgba(255, 255, 255, 0.84) !important;
+  border-color: rgba(76, 168, 132, 0.8) !important;
+}
+
+html[data-theme='dark']:has(body[data-clinic-theme='emerald-mint']) .card,
+html[data-theme='dark']:has(body[data-clinic-theme='emerald-mint']) .doc-header,
+html[data-theme='dark']:has(body[data-clinic-theme='emerald-mint']) .document-fields__sidebar,
+html[data-theme='dark']:has(body[data-clinic-theme='emerald-mint']) .drawer__content,
+html[data-theme='dark']:has(body[data-clinic-theme='emerald-mint']) .popup__content,
+html[data-theme='dark']:has(body[data-clinic-theme='emerald-mint']) .login__form,
+html[data-theme='dark']:has(body[data-clinic-theme='emerald-mint']) .create-first-user__form,
+html[data-theme='dark']:has(body[data-clinic-theme='emerald-mint']) .table table {
+  background: rgba(8, 43, 30, 0.78) !important;
+  border-color: rgba(152, 203, 179, 0.25) !important;
+}
+
+html:has(body[data-clinic-theme='emerald-mint']) .field-type input:not([type='checkbox']):not([type='radio']),
+html:has(body[data-clinic-theme='emerald-mint']) .field-type textarea,
+html:has(body[data-clinic-theme='emerald-mint']) .rs__control,
+html:has(body[data-clinic-theme='emerald-mint']) .rs__menu {
+  border-color: rgba(158, 214, 190, 0.65) !important;
+  background: rgba(255, 255, 255, 0.76) !important;
+}
+
+html[data-theme='dark']:has(body[data-clinic-theme='emerald-mint']) .field-type input:not([type='checkbox']):not([type='radio']),
+html[data-theme='dark']:has(body[data-clinic-theme='emerald-mint']) .field-type textarea,
+html[data-theme='dark']:has(body[data-clinic-theme='emerald-mint']) .rs__control,
+html[data-theme='dark']:has(body[data-clinic-theme='emerald-mint']) .rs__menu {
+  background: rgba(8, 43, 30, 0.82) !important;
+  border-color: rgba(152, 203, 179, 0.28) !important;
+}
+
+/* ==========================================================================
+   4. Theme 4: Blush Rose Glassmorphism (Dark Berry Rose & Pearl Pink)
+   ========================================================================== */
+html:has(body[data-clinic-theme='blush-rose']),
+html[data-theme='light']:has(body[data-clinic-theme='blush-rose']) {
+  --theme-bg: #fae9f1;
+  --theme-text: #561131;
+  --theme-input-bg: #ffffff;
+  --theme-border-color: #e8b8cf;
+
+  --theme-elevation-0: #ffffff;
+  --theme-elevation-50: #fef6fa;
+  --theme-elevation-100: #f9e3ed;
+  --theme-elevation-150: #f3cfe0;
+  --theme-elevation-200: #e8b8cf;
+  --theme-elevation-250: #dc9bb9;
+  --theme-elevation-300: #cc799f;
+  --theme-elevation-400: #b3527e;
+  --theme-elevation-500: #93335f;
+  --theme-elevation-600: #782049;
+  --theme-elevation-700: #63163a;
+  --theme-elevation-800: #561131;
+  --theme-elevation-900: #3d0921;
+  --theme-elevation-1000: #260413;
+}
+
+html[data-theme='dark']:has(body[data-clinic-theme='blush-rose']) {
+  --theme-bg: #260715;
+  --theme-text: #fdf2f7;
+  --theme-input-bg: #3b0d22;
+  --theme-border-color: rgba(244, 158, 196, 0.25);
+
+  --theme-elevation-0: #260715;
+  --theme-elevation-50: #3b0d22;
+  --theme-elevation-100: #4d132e;
+  --theme-elevation-150: #611a3b;
+  --theme-elevation-200: #752249;
+  --theme-elevation-250: #8c2d59;
+  --theme-elevation-300: #a64372;
+  --theme-elevation-400: #c46593;
+  --theme-elevation-500: #d98fb3;
+  --theme-elevation-600: #e8b8cf;
+  --theme-elevation-700: #f3cfe0;
+  --theme-elevation-800: #f9e3ed;
+  --theme-elevation-900: #fef6fa;
+  --theme-elevation-1000: #ffffff;
+}
+
+html:has(body[data-clinic-theme='blush-rose']) body {
+  background-image:
+    radial-gradient(640px circle at 10% 10%, rgba(120, 26, 70, 0.25), transparent 60%),
+    radial-gradient(540px circle at 88% 16%, rgba(196, 71, 127, 0.26), transparent 58%),
+    radial-gradient(660px circle at 78% 85%, rgba(86, 17, 49, 0.2), transparent 62%),
+    radial-gradient(480px circle at 20% 82%, rgba(234, 158, 194, 0.45), transparent 60%);
+}
+
+html:has(body[data-clinic-theme='blush-rose']) .clinic-admin-logo__badge,
+html:has(body[data-clinic-theme='blush-rose']) .btn--style-primary {
+  background: linear-gradient(135deg, #561131 0%, #93275a 100%) !important;
+  color: #fef6fa !important;
+  border-color: rgba(244, 158, 196, 0.5) !important;
+}
+
+html:has(body[data-clinic-theme='blush-rose']) .clinic-admin-icon {
+  background: #fef6fa;
+  border-color: rgba(228, 99, 156, 0.75);
+}
+
+html:has(body[data-clinic-theme='blush-rose']) .clinic-admin-icon img {
+  filter: hue-rotate(295deg) contrast(1.18);
+}
+
+/* Deep Berry-Rose Sidebar & Header */
+html:has(body[data-clinic-theme='blush-rose']) .nav,
+html:has(body[data-clinic-theme='blush-rose']) .app-header {
+  background: rgba(86, 17, 49, 0.88);
+  border-color: rgba(244, 158, 196, 0.25);
+  color: #fdf2f7;
+}
+
+html:has(body[data-clinic-theme='blush-rose']) .nav .nav-group__label,
+html:has(body[data-clinic-theme='blush-rose']) .nav .nav__link,
+html:has(body[data-clinic-theme='blush-rose']) .app-header a,
+html:has(body[data-clinic-theme='blush-rose']) .app-header button,
+html:has(body[data-clinic-theme='blush-rose']) .app-header span {
+  color: #fdf2f7;
+}
+
+html:has(body[data-clinic-theme='blush-rose']) .nav .nav__link:hover {
+  background: rgba(253, 242, 247, 0.14);
+  border-color: rgba(244, 158, 196, 0.35);
+}
+
+html:has(body[data-clinic-theme='blush-rose']) .nav .nav__link--active,
+html:has(body[data-clinic-theme='blush-rose']) .nav .nav__link[aria-current='page'] {
+  background: linear-gradient(135deg, #fef6fa 0%, #f5d3e3 100%) !important;
+  color: #561131 !important;
+  font-weight: 700;
+  border-color: rgba(255, 255, 255, 0.85) !important;
+}
+
+html:has(body[data-clinic-theme='blush-rose']) .clinic-nav-banner {
+  background: linear-gradient(135deg, rgba(254, 246, 250, 0.96) 0%, rgba(245, 211, 227, 0.92) 100%);
+  color: #561131;
+  border-color: rgba(255, 255, 255, 0.9);
+}
+
+html:has(body[data-clinic-theme='blush-rose']) .clinic-nav-banner__icon {
+  background: linear-gradient(135deg, #561131 0%, #93275a 100%);
+  color: #fef6fa;
+}
+
+html:has(body[data-clinic-theme='blush-rose']) .clinic-nav-banner__name {
+  color: #561131;
+}
+
+html:has(body[data-clinic-theme='blush-rose']) .clinic-nav-banner__sub {
+  color: #93335f;
+}
+
+html:has(body[data-clinic-theme='blush-rose']) .clinic-nav-banner__link {
+  background: linear-gradient(135deg, #561131 0%, #93275a 100%);
+  color: #fef6fa !important;
+  border-color: rgba(244, 158, 196, 0.45);
+}
+
+html:has(body[data-clinic-theme='blush-rose']) .card,
+html:has(body[data-clinic-theme='blush-rose']) .doc-header,
+html:has(body[data-clinic-theme='blush-rose']) .document-fields__sidebar,
+html:has(body[data-clinic-theme='blush-rose']) .drawer__content,
+html:has(body[data-clinic-theme='blush-rose']) .popup__content,
+html:has(body[data-clinic-theme='blush-rose']) .login__form,
+html:has(body[data-clinic-theme='blush-rose']) .create-first-user__form,
+html:has(body[data-clinic-theme='blush-rose']) .table table {
+  background: rgba(255, 255, 255, 0.68) !important;
+  border-color: rgba(238, 198, 217, 0.6) !important;
+}
+
+html:has(body[data-clinic-theme='blush-rose']) .card:hover {
+  background: rgba(255, 255, 255, 0.84) !important;
+  border-color: rgba(228, 99, 156, 0.75) !important;
+}
+
+html[data-theme='dark']:has(body[data-clinic-theme='blush-rose']) .card,
+html[data-theme='dark']:has(body[data-clinic-theme='blush-rose']) .doc-header,
+html[data-theme='dark']:has(body[data-clinic-theme='blush-rose']) .document-fields__sidebar,
+html[data-theme='dark']:has(body[data-clinic-theme='blush-rose']) .drawer__content,
+html[data-theme='dark']:has(body[data-clinic-theme='blush-rose']) .popup__content,
+html[data-theme='dark']:has(body[data-clinic-theme='blush-rose']) .login__form,
+html[data-theme='dark']:has(body[data-clinic-theme='blush-rose']) .create-first-user__form,
+html[data-theme='dark']:has(body[data-clinic-theme='blush-rose']) .table table {
+  background: rgba(59, 13, 34, 0.8) !important;
+  border-color: rgba(244, 158, 196, 0.25) !important;
+}
+
+html:has(body[data-clinic-theme='blush-rose']) .field-type input:not([type='checkbox']):not([type='radio']),
+html:has(body[data-clinic-theme='blush-rose']) .field-type textarea,
+html:has(body[data-clinic-theme='blush-rose']) .rs__control,
+html:has(body[data-clinic-theme='blush-rose']) .rs__menu {
+  border-color: rgba(238, 198, 217, 0.7) !important;
+  background: rgba(255, 255, 255, 0.76) !important;
+}
+
+html[data-theme='dark']:has(body[data-clinic-theme='blush-rose']) .field-type input:not([type='checkbox']):not([type='radio']),
+html[data-theme='dark']:has(body[data-clinic-theme='blush-rose']) .field-type textarea,
+html[data-theme='dark']:has(body[data-clinic-theme='blush-rose']) .rs__control,
+html[data-theme='dark']:has(body[data-clinic-theme='blush-rose']) .rs__menu {
+  background: rgba(59, 13, 34, 0.82) !important;
+  border-color: rgba(244, 158, 196, 0.28) !important;
+}
+
+/* ==========================================================================
+   Sidebar Circular Theme Swatches
+   ========================================================================== */
+.clinic-theme-picker {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.clinic-theme-picker__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11px;
+  font-weight: 600;
+  opacity: 0.92;
+}
+
+.clinic-theme-picker__status {
+  font-size: 10px;
+  opacity: 0.8;
+}
+
+.clinic-theme-picker__circles {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.clinic-theme-circle {
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  border: 2px solid rgba(255, 255, 255, 0.65);
+  cursor: pointer;
+  padding: 0;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.22);
+}
+
+.clinic-theme-circle:hover {
+  transform: scale(1.12);
+}
+
+.clinic-theme-circle.is-active {
+  transform: scale(1.18);
+  border-color: #ffffff;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.45), 0 4px 12px rgba(0, 0, 0, 0.35);
 }

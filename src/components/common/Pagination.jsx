@@ -10,7 +10,7 @@ export default function Pagination({ currentPage, totalPages, onPageChange }) {
       <button
         onClick={() => onPageChange(currentPage - 1)}
         disabled={currentPage === 1}
-        className="px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-[#faf6f0] border border-[#3b271a]/15 text-[#3b271a] hover:bg-[#f5ebd9] hover:border-[#3b271a]/30 disabled:opacity-40 disabled:cursor-not-allowed transition-all duration-200 shadow-sm"
+        className="px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-clinic-cream-light border border-clinic-border text-clinic-coffee-dark hover:bg-clinic-cream-dark hover:border-clinic-coffee-dark/30 disabled:opacity-40 disabled:cursor-not-allowed transition-all duration-200 shadow-sm"
       >
         قبلی
       </button>
@@ -26,8 +26,8 @@ export default function Pagination({ currentPage, totalPages, onPageChange }) {
             onClick={() => onPageChange(pageNum)}
             className={`w-8 h-8 rounded-xl text-xs font-bold transition-all duration-200 border ${
               isActive
-                ? 'bg-[#3b271a] text-[#faf6f0] border-[#3b271a] shadow-md scale-105'
-                : 'bg-[#faf6f0] text-[#735741] border-[#3b271a]/15 hover:bg-[#f5ebd9] hover:text-[#3b271a] hover:border-[#3b271a]/30'
+                ? 'bg-clinic-coffee-dark text-clinic-cream-light border-clinic-coffee-dark shadow-md scale-105'
+                : 'bg-clinic-cream-light text-clinic-coffee-light border-clinic-border hover:bg-clinic-cream-dark hover:text-clinic-coffee-dark hover:border-clinic-coffee-dark/30'
             }`}
           >
             {pageNum}
@@ -39,7 +39,7 @@ export default function Pagination({ currentPage, totalPages, onPageChange }) {
       <button
         onClick={() => onPageChange(currentPage + 1)}
         disabled={currentPage === totalPages}
-        className="px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-[#faf6f0] border border-[#3b271a]/15 text-[#3b271a] hover:bg-[#f5ebd9] hover:border-[#3b271a]/30 disabled:opacity-40 disabled:cursor-not-allowed transition-all duration-200 shadow-sm"
+        className="px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-clinic-cream-light border border-clinic-border text-clinic-coffee-dark hover:bg-clinic-cream-dark hover:border-clinic-coffee-dark/30 disabled:opacity-40 disabled:cursor-not-allowed transition-all duration-200 shadow-sm"
       >
         بعدی
       </button>

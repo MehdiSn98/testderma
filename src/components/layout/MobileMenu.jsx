@@ -51,7 +51,7 @@ export default function MobileMenu({
           target="_blank"
           rel="noopener noreferrer"
           onClick={onClose}
-          className="relative overflow-hidden block text-center bg-clinic-coffee-dark hover:bg-clinic-coffee-darker text-white py-3 rounded-xl font-medium text-sm mt-4 shadow-md shadow-clinic-coffee-dark/20 active:scale-95 transition-all duration-200 group animate-pulse hover:animate-none"
+          className="relative overflow-hidden block text-center bg-clinic-coffee-dark hover:bg-clinic-coffee-deep text-white py-3 rounded-xl font-medium text-sm mt-4 shadow-md shadow-clinic-coffee-dark/25 active:scale-95 transition-all duration-200 group"
         >
           <span className="relative z-10">{nobatButtonText}</span>
           <span className="absolute inset-0 w-full h-full bg-gradient-to-r from-transparent via-white/20 to-transparent transform -skew-x-12 -translate-x-full group-hover:translate-x-full transition-transform duration-1000 ease-out" />

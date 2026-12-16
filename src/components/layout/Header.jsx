@@ -88,7 +88,7 @@ export default function Header({ settings }) {
           href={nobatUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="hidden min-[907px]:inline-flex justify-self-end relative group overflow-hidden bg-clinic-coffee-dark hover:bg-clinic-coffee-darker text-white px-5 py-2.5 rounded-full font-medium text-sm transition-all duration-300 shadow-md shadow-clinic-coffee-dark/20 hover:shadow-lg hover:shadow-clinic-coffee-dark/40 hover:-translate-y-0.5 active:translate-y-0 active:scale-95 animate-pulse hover:animate-none"
+          className="hidden min-[907px]:inline-flex justify-self-end relative group overflow-hidden bg-clinic-coffee-dark hover:bg-clinic-coffee-deep text-white px-5 py-2.5 rounded-full font-medium text-sm transition-all duration-300 shadow-md shadow-clinic-coffee-dark/25 hover:shadow-lg hover:shadow-clinic-coffee-dark/45 hover:-translate-y-0.5 active:translate-y-0 active:scale-95"
         >
           <span className="relative z-10 flex items-center gap-2">
             {nobatButtonText}

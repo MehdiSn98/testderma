@@ -17,6 +17,22 @@ export const SiteSettings: GlobalConfig = {
           label: 'هویت و برندینگ',
           fields: [
             {
+              name: 'theme',
+              type: 'select',
+              label: 'تم و پالت رنگی سایت',
+              options: [
+                { label: 'کرم و قهوه‌ای کلاسیک (پالت اصلی)', value: 'cream-coffee' },
+                { label: 'سفید صدفی و سرمه‌ای سلطنتی (پالت کارت ویزیت)', value: 'pearl-navy' },
+                { label: 'سبز زمردی و سفید نعنایی (پالت پزشکی مدرن)', value: 'emerald-mint' },
+                { label: 'صورتی رز و مرواریدی (پالت زیبایی)', value: 'blush-rose' },
+              ],
+              defaultValue: 'cream-coffee',
+              required: true,
+              admin: {
+                hidden: true,
+              },
+            },
+            {
               name: 'clinicName',
               type: 'text',
               label: 'عنوان اصلی مطب / پزشک',
@@ -97,7 +113,7 @@ export const SiteSettings: GlobalConfig = {
               type: 'text',
               label: 'لینک Embed گوگل مپ',
               defaultValue:
-                'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3434.3312!2d48.287192!3d30.3335186!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMzDCsDIwJzAwLjciTiA0OMKwMTcnMTMuOSJF!5e0!3m2!1sfa!2sir!4v1700000000000',
+                'https://maps.google.com/maps?q=30.333715024,48.287860422&hl=fa&z=17&output=embed',
             },
           ],
         },

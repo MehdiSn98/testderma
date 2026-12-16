@@ -29,7 +29,7 @@ export default function ClinicLoader({
         className="pointer-events-none absolute w-72 h-72 sm:w-88 sm:h-88 rounded-full blur-3xl"
         style={{
           background:
-            'radial-gradient(circle, rgba(38, 24, 15, 0.07) 0%, rgba(59, 39, 26, 0.02) 48%, rgba(59, 39, 26, 0) 74%)',
+            'radial-gradient(circle, var(--clinic-aura-inner) 0%, var(--clinic-aura-mid) 48%, transparent 74%)',
         }}
       />
 
@@ -55,7 +55,7 @@ export default function ClinicLoader({
             onLoadedData={handleReady}
             onCanPlay={handleReady}
             onPlaying={handleReady}
-            className="w-full h-full object-cover scale-[1.06] pointer-events-none mix-blend-multiply brightness-[1.10] contrast-[1.28] saturate-[0.58]"
+            className="w-full h-full object-cover scale-[1.06] pointer-events-none mix-blend-multiply clinic-loader-video"
           />
         </div>
       </div>

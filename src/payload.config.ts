@@ -49,7 +49,10 @@ export default buildConfig({
   },
   db: postgresAdapter({
     pool: {
-      connectionString: process.env.DATABASE_URL || process.env.POSTGRES_URL || '',
+      connectionString: (process.env.DATABASE_URL || process.env.POSTGRES_URL || '').replace(
+        /([?&]sslmode=)(?:prefer|require|verify-ca)\b/i,
+        '$1verify-full',
+      ),
     },
   }),
   sharp,

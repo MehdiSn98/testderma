@@ -1,9 +1,13 @@
 export default function ArticlesLoading() {
   return (
     <div className="max-w-4xl mx-auto px-4 py-10 sm:py-14">
-      <div className="flex flex-col items-center mb-10 space-y-3">
-        <div className="h-8 w-64 rounded-xl clinic-skeleton" />
-        <div className="h-4 w-72 max-w-full rounded-lg clinic-skeleton" />
+      <div className="text-center mb-10">
+        <h1 className="text-2xl sm:text-3xl font-bold text-[#3b271a] mb-3 break-words">
+          وبلاگ و مقالات تخصصی
+        </h1>
+        <p className="text-xs sm:text-sm text-[#735741] max-w-md mx-auto break-words">
+          جدیدترین یادداشت‌ها، مطالب علمی و نکات مراقبت از پوست، مو و زیبایی.
+        </p>
       </div>
 
       <div className="flex flex-col gap-4">

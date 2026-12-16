@@ -2,9 +2,13 @@ export default function ServicesLoading() {
   return (
     <main className="min-h-screen py-12 px-4 sm:px-6 lg:px-8">
       <div className="max-w-7xl mx-auto space-y-16">
-        <div className="flex flex-col items-center space-y-3">
-          <div className="h-9 w-64 rounded-2xl clinic-skeleton" />
-          <div className="h-4 w-80 max-w-full rounded-lg clinic-skeleton" />
+        <div className="text-center space-y-3">
+          <h1 className="text-3xl sm:text-4xl font-bold text-clinic-coffee-dark">
+            خدمات تخصصی کلینیک
+          </h1>
+          <p className="text-sm sm:text-base text-clinic-coffee-light max-w-2xl mx-auto">
+            ارائه برترین خدمات زیبایی و درمانی با پیشرفته‌ترین تجهیزات روز دنیا
+          </p>
         </div>
 
         <div className="space-y-16">

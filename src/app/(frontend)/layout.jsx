@@ -23,8 +23,16 @@ export default async function RootLayout({ children }) {
 
   return (
     <html lang="fa" dir="rtl" suppressHydrationWarning>
+      <head>
+        <link
+          rel="preload"
+          as="image"
+          href={settings.loaderPosterImage || '/images/logo-closed.webp'}
+        />
+        <link rel="preload" as="video" href="/videos/clinic-logo.mp4" type="video/mp4" />
+      </head>
       <body className="bg-[#faf6f0] text-[#3b271a] antialiased font-yekan min-h-screen flex flex-col justify-between m-0 p-0">
-        <InitialPreloader />
+        <InitialPreloader posterSrc={settings.loaderPosterImage} />
         <ScrollHandler />
         <Header settings={settings} />
         <main className="flex-grow w-full relative">{children}</main>

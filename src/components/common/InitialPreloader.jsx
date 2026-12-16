@@ -1,17 +1,56 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import ClinicLoader from './ClinicLoader'
 
-export default function InitialPreloader() {
+export default function InitialPreloader({ posterSrc = '/images/logo-closed.webp' }) {
   const [progress, setProgress] = useState(0)
   const [isFading, setIsFading] = useState(false)
   const [isDone, setIsDone] = useState(false)
+  const [started, setStarted] = useState(false)
+  const videoRef = useRef(null)
+
+  const beginAnimation = useCallback(() => {
+    setStarted((prev) => {
+      if (prev) return prev
+      const video = videoRef.current
+      if (video) {
+        try {
+          video.currentTime = 0
+          const playPromise = video.play()
+          if (playPromise && typeof playPromise.catch === 'function') {
+            playPromise.catch(() => {})
+          }
+        } catch {
+          // Ignore media reset errors
+        }
+      }
+      return true
+    })
+  }, [])
 
   useEffect(() => {
     const prevOverflow = document.body.style.overflow
     document.body.style.overflow = 'hidden'
     document.documentElement.dataset.preloader = 'active'
+
+    // If video is already buffered/cached, start immediately
+    if (videoRef.current && videoRef.current.readyState >= 3) {
+      beginAnimation()
+    }
+
+    // Safety fallback so slow networks never stall the preloader
+    const fallbackTimer = setTimeout(beginAnimation, 2000)
+
+    return () => {
+      clearTimeout(fallbackTimer)
+      delete document.documentElement.dataset.preloader
+      document.body.style.overflow = prevOverflow || ''
+    }
+  }, [beginAnimation])
+
+  useEffect(() => {
+    if (!started) return
 
     const duration = 5000
     const start = performance.now()
@@ -33,7 +72,7 @@ export default function InitialPreloader() {
           setIsFading(true)
           delete document.documentElement.dataset.preloader
           window.dispatchEvent(new Event('clinic-preloader-done'))
-          document.body.style.overflow = prevOverflow || ''
+          document.body.style.overflow = ''
           doneTimeout = setTimeout(() => {
             setIsDone(true)
           }, 500)
@@ -47,10 +86,8 @@ export default function InitialPreloader() {
       cancelAnimationFrame(rafId)
       if (fadeTimeout) clearTimeout(fadeTimeout)
       if (doneTimeout) clearTimeout(doneTimeout)
-      delete document.documentElement.dataset.preloader
-      document.body.style.overflow = prevOverflow || ''
     }
-  }, [])
+  }, [started])
 
   if (isDone) return null
 
@@ -65,6 +102,9 @@ export default function InitialPreloader() {
         sublabel="طبیعی، محسوس، همچنان خودت!"
         sublabelEn="Natural, Noticeable, Still You!"
         progress={progress}
+        posterSrc={posterSrc}
+        videoRef={videoRef}
+        onVideoReady={beginAnimation}
       />
     </div>
   )

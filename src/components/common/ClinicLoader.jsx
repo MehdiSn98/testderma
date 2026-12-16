@@ -1,11 +1,26 @@
+'use client'
+
+import { useState } from 'react'
+
 export default function ClinicLoader({
   label = 'در حال آماده‌سازی...',
   sublabel = 'طبیعی، محسوس، همچنان خودت!',
   sublabelEn = 'Natural, Noticeable, Still You!',
   progress = null,
+  posterSrc = '/images/logo-closed.webp',
+  videoRef = null,
+  onVideoReady = null,
 }) {
+  const [videoReady, setVideoReady] = useState(false)
   const hasProgress = typeof progress === 'number'
   const clamped = hasProgress ? Math.max(0, Math.min(100, Math.round(progress))) : 0
+
+  const handleReady = () => {
+    if (!videoReady) {
+      setVideoReady(true)
+    }
+    onVideoReady?.()
+  }
 
   return (
     <div
@@ -35,14 +50,28 @@ export default function ClinicLoader({
               'radial-gradient(circle closest-side, rgba(0,0,0,1) 68%, rgba(0,0,0,0.45) 86%, rgba(0,0,0,0) 100%)',
           }}
         >
+          {!videoReady && posterSrc && (
+            <img
+              src={posterSrc}
+              alt=""
+              aria-hidden="true"
+              className="absolute inset-0 w-full h-full object-cover scale-[1.06] pointer-events-none mix-blend-multiply brightness-[1.12] contrast-[1.38] saturate-[0.72]"
+            />
+          )}
           <video
+            ref={videoRef}
             src="/videos/clinic-logo.mp4"
+            poster={posterSrc}
             autoPlay
             loop
             muted
             playsInline
             preload="auto"
-            className="w-full h-full object-cover scale-[1.06] pointer-events-none mix-blend-multiply brightness-[1.12] contrast-[1.38] saturate-[0.72]"
+            onCanPlay={handleReady}
+            onPlaying={handleReady}
+            className={`w-full h-full object-cover scale-[1.06] pointer-events-none mix-blend-multiply brightness-[1.12] contrast-[1.38] saturate-[0.72] transition-opacity duration-300 ${
+              videoReady ? 'opacity-100' : 'opacity-0'
+            }`}
           />
         </div>
       </div>

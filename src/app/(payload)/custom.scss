@@ -83,6 +83,25 @@ html[dir='rtl'] {
   text-align: right;
 }
 
+/* Rich layered ambient backdrop for full glassmorphism */
+body {
+  background-color: var(--theme-bg);
+  background-image:
+    radial-gradient(600px circle at 10% 10%, rgba(205, 169, 120, 0.32), transparent 60%),
+    radial-gradient(520px circle at 88% 18%, rgba(216, 181, 138, 0.28), transparent 58%),
+    radial-gradient(640px circle at 78% 85%, rgba(107, 74, 50, 0.18), transparent 62%),
+    radial-gradient(480px circle at 20% 82%, rgba(231, 215, 190, 0.45), transparent 60%);
+  background-attachment: fixed;
+}
+
+html[data-theme='dark'] body {
+  background-image:
+    radial-gradient(620px circle at 12% 12%, rgba(205, 169, 120, 0.2), transparent 58%),
+    radial-gradient(520px circle at 85% 20%, rgba(107, 74, 50, 0.28), transparent 60%),
+    radial-gradient(640px circle at 75% 85%, rgba(216, 181, 138, 0.14), transparent 62%),
+    radial-gradient(480px circle at 18% 85%, rgba(90, 59, 38, 0.24), transparent 60%);
+}
+
 /* Sidebar RTL menu polish */
 .nav {
   direction: rtl;
@@ -97,18 +116,27 @@ html[dir='rtl'] {
   font-weight: 700;
   font-size: 0.8rem;
   letter-spacing: 0;
-  opacity: 0.75;
+  opacity: 0.78;
 }
 
 .nav__link {
-  border-radius: 10px;
-  padding: 8px 12px;
+  border-radius: 12px;
+  padding: 9px 12px;
   font-weight: 500;
-  transition: background-color 0.2s ease, transform 0.15s ease;
+  border: 1px solid transparent;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.18s ease, box-shadow 0.2s ease;
 }
 
 .nav__link:hover {
-  background-color: var(--theme-elevation-100);
+  background: rgba(255, 255, 255, 0.45);
+  border-color: rgba(216, 181, 138, 0.35);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+html[data-theme='dark'] .nav__link:hover {
+  background: rgba(250, 246, 240, 0.08);
+  border-color: rgba(216, 181, 138, 0.25);
 }
 
 .nav__link-indicator {
@@ -212,23 +240,55 @@ input[name='phoneHref'] {
   font-weight: 700;
 }
 
+/* Full Glassmorphic Cards */
 .card {
-  border-radius: 16px;
-  border: 1px solid var(--theme-border-color);
-  background: var(--theme-elevation-0);
-  box-shadow: 0 6px 20px rgba(59, 39, 26, 0.06);
-  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  background: rgba(255, 255, 255, 0.48);
+  backdrop-filter: blur(24px) saturate(165%);
+  -webkit-backdrop-filter: blur(24px) saturate(165%);
+  box-shadow:
+    0 10px 32px rgba(59, 39, 26, 0.09),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    inset 0 -1px 0 rgba(216, 181, 138, 0.2);
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease, background-color 0.22s ease;
+}
+
+html[data-theme='dark'] .card {
+  background: rgba(38, 24, 15, 0.52);
+  border-color: rgba(216, 181, 138, 0.26);
+  box-shadow:
+    0 12px 34px rgba(0, 0, 0, 0.36),
+    inset 0 1px 0 rgba(250, 246, 240, 0.12);
 }
 
 .card:hover {
-  border-color: #cda978;
-  box-shadow: 0 10px 24px rgba(59, 39, 26, 0.12);
+  transform: translateY(-4px);
+  background: rgba(255, 255, 255, 0.64);
+  border-color: rgba(205, 169, 120, 0.75);
+  box-shadow:
+    0 18px 40px rgba(59, 39, 26, 0.16),
+    0 0 0 1px rgba(216, 181, 138, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.92);
 }
 
-/* Header & Sidebar Clinic Theme */
+html[data-theme='dark'] .card:hover {
+  background: rgba(49, 32, 22, 0.68);
+  border-color: rgba(216, 181, 138, 0.5);
+}
+
+/* Header & Sidebar Full Glassmorphism */
 .app-header {
-  background: var(--theme-elevation-50);
-  border-bottom: 1px solid var(--theme-border-color);
+  background: rgba(250, 246, 240, 0.56);
+  backdrop-filter: blur(22px) saturate(160%);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  border-bottom: 1px solid rgba(216, 181, 138, 0.36);
+  box-shadow: 0 4px 20px rgba(59, 39, 26, 0.05);
+}
+
+html[data-theme='dark'] .app-header {
+  background: rgba(28, 18, 12, 0.62);
+  border-bottom-color: rgba(216, 181, 138, 0.22);
 }
 
 .step-nav__home {
@@ -240,14 +300,50 @@ input[name='phoneHref'] {
 }
 
 .nav {
-  background: var(--theme-elevation-50);
-  border-inline-end: 1px solid var(--theme-border-color);
+  background: rgba(250, 246, 240, 0.52);
+  backdrop-filter: blur(24px) saturate(165%);
+  -webkit-backdrop-filter: blur(24px) saturate(165%);
+  border-inline-end: 1px solid rgba(216, 181, 138, 0.36);
+  box-shadow: inset 1px 0 0 rgba(255, 255, 255, 0.55);
+}
+
+html[data-theme='dark'] .nav {
+  background: rgba(28, 18, 12, 0.58);
+  border-inline-end-color: rgba(216, 181, 138, 0.22);
+  box-shadow: none;
 }
 
 .nav__link--active,
 .nav__link[aria-current='page'] {
-  background: linear-gradient(135deg, #3b271a 0%, #5a3b26 100%);
+  background: linear-gradient(135deg, rgba(59, 39, 26, 0.92) 0%, rgba(90, 59, 38, 0.92) 100%);
   color: #faf6f0 !important;
+  border-color: rgba(216, 181, 138, 0.45);
+  box-shadow: 0 8px 20px rgba(59, 39, 26, 0.24);
+}
+
+/* Glassmorphic Document Header, Sidebars & Drawers */
+.doc-header,
+.document-fields__sidebar,
+.drawer__content,
+.popup__content {
+  background: rgba(255, 255, 255, 0.54) !important;
+  backdrop-filter: blur(22px) saturate(160%);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  border-color: rgba(216, 181, 138, 0.38) !important;
+}
+
+html[data-theme='dark'] .doc-header,
+html[data-theme='dark'] .document-fields__sidebar,
+html[data-theme='dark'] .drawer__content,
+html[data-theme='dark'] .popup__content {
+  background: rgba(38, 24, 15, 0.62) !important;
+  border-color: rgba(216, 181, 138, 0.24) !important;
+}
+
+.doc-header {
+  border-radius: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  box-shadow: 0 8px 26px rgba(59, 39, 26, 0.06);
 }
 
 /* Primary & Secondary Clinic Buttons */
@@ -270,36 +366,69 @@ input[name='phoneHref'] {
   background: var(--theme-elevation-50);
 }
 
-/* Inputs & Form Controls */
+/* Inputs & Form Controls (Glassmorphic) */
 .field-type input:not([type='checkbox']):not([type='radio']),
 .field-type textarea,
-.rs__control {
-  border-radius: 10px !important;
-  border-color: var(--theme-border-color) !important;
+.rs__control,
+.rs__menu {
+  border-radius: 12px !important;
+  border-color: rgba(216, 181, 138, 0.45) !important;
+  background: rgba(255, 255, 255, 0.65) !important;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+html[data-theme='dark'] .field-type input:not([type='checkbox']):not([type='radio']),
+html[data-theme='dark'] .field-type textarea,
+html[data-theme='dark'] .rs__control,
+html[data-theme='dark'] .rs__menu {
+  background: rgba(38, 24, 15, 0.68) !important;
+  border-color: rgba(216, 181, 138, 0.28) !important;
 }
 
 .field-type input:not([type='checkbox']):not([type='radio']):focus,
 .field-type textarea:focus {
   border-color: #cda978 !important;
-  box-shadow: 0 0 0 3px rgba(205, 169, 120, 0.22);
+  background: rgba(255, 255, 255, 0.85) !important;
+  box-shadow: 0 0 0 3px rgba(205, 169, 120, 0.25);
 }
 
-/* Login & First User Card */
+/* Login & First User Glass Card */
 .login__form,
 .create-first-user__form {
-  background: var(--theme-elevation-0);
-  border: 1px solid var(--theme-border-color);
-  border-radius: 20px;
-  padding: 28px;
-  box-shadow: 0 14px 36px rgba(59, 39, 26, 0.1);
+  background: rgba(255, 255, 255, 0.52);
+  backdrop-filter: blur(26px) saturate(165%);
+  -webkit-backdrop-filter: blur(26px) saturate(165%);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  border-radius: 24px;
+  padding: 32px;
+  box-shadow:
+    0 24px 50px rgba(59, 39, 26, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+html[data-theme='dark'] .login__form,
+html[data-theme='dark'] .create-first-user__form {
+  background: rgba(38, 24, 15, 0.6);
+  border-color: rgba(216, 181, 138, 0.3);
 }
 
 /* Tables & Pills */
 .table table {
-  background: var(--theme-elevation-0);
-  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.52);
+  backdrop-filter: blur(20px) saturate(155%);
+  -webkit-backdrop-filter: blur(20px) saturate(155%);
+  border-radius: 18px;
   overflow: hidden;
-  border: 1px solid var(--theme-border-color);
+  border: 1px solid rgba(255, 255, 255, 0.58);
+  box-shadow:
+    0 10px 30px rgba(59, 39, 26, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+html[data-theme='dark'] .table table {
+  background: rgba(38, 24, 15, 0.56);
+  border-color: rgba(216, 181, 138, 0.25);
 }
 
 .pill {

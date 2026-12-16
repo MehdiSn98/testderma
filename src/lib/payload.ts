@@ -44,7 +44,7 @@ export const defaultSiteSettings = {
     'خیابان امیری، خیابان شهریار (پرویزی سابق)، ساختمان آفرینش، روبه روی داروخانه ظرافت فرد، طبقه دوم',
   workingHours: 'شنبه تا پنجشنبه: ۱۵:۰۰ الی ۲۰:۰۰',
   googleMapsEmbedUrl:
-    'https://maps.google.com/maps?q=30.333715024,48.287860422&hl=fa&z=17&output=embed',
+    'https://maps.google.com/maps?q=30.333715,48.2878604&hl=fa&z=17&output=embed',
   instagramUrl: 'https://instagram.com',
   whatsappUrl: 'https://wa.me/989120000000',
   telegramUrl: 'https://t.me',

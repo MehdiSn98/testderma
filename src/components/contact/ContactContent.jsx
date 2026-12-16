@@ -22,7 +22,7 @@ export default function ContactContent({ settings, services = [] }) {
   const workingHours = settings?.workingHours || 'شنبه تا پنجشنبه: ۱۵:۰۰ الی ۲۰:۰۰'
   const mapUrl =
     settings?.googleMapsEmbedUrl ||
-    'https://maps.google.com/maps?q=30.333715024,48.287860422&hl=fa&z=17&output=embed'
+    'https://maps.google.com/maps?q=30.333715,48.2878604&hl=fa&z=17&output=embed'
 
   // Only include CMS-backed services for the relationship field
   const cmsServices = services.filter((s) => Boolean(s.fromCms))

@@ -5,7 +5,7 @@ export const servicesSlides = [
     title: 'لیزر CO2 فرکشنال Edge One',
     description:
       'جوانسازی عمیق، درمان جای جوش و اسکار، رفع لک و کوچک‌سازی منافذ باز پوست با پیشرفته‌ترین سیستم لیزر CO2 فرکشنال Edge One.',
-    images: ['/images/article-co2-fractional-laser.webp', '/images/laser2.webp', '/images/laser3.webp'],
+    images: ['/images/article-co2-fractional-laser.webp'],
     link: '/services#co2-fractional-laser',
     badge: 'لیزر',
     fullDetails:
@@ -17,7 +17,7 @@ export const servicesSlides = [
     title: 'لیزر RF فرکشنال ترمیا',
     description:
       'لیفتینگ و سفت‌سازی پوست، درمان شلی و افتادگی، بهبود بافت و کلاژن‌سازی عمقی بدون دوره نقاهت طولانی با تکنولوژی ترمیا.',
-    images: ['/images/laser2.webp', '/images/laser3.webp'],
+    images: ['/images/laser2.webp'],
     link: '/services#rf-fractional-thermia',
     badge: 'لیزر',
     fullDetails:

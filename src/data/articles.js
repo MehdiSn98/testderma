@@ -5,8 +5,7 @@ export const articlesData = [
     title: 'مراقبت‌های ضروری قبل و بعد از تزریق بوتاکس',
     excerpt:
       'برای دریافت بهترین نتیجه از تزریق بوتاکس و جلوگیری از عوارض جانبی، رعایت این نکات الزامی است.',
-    thumbnail:
-      'https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=800&q=80',
+    thumbnail: '/images/article-botox-care.webp',
     date: '۲۲ مرداد ۱۴۰۵',
     type: 'article',
     content: `
@@ -35,27 +34,12 @@ export const articlesData = [
     slug: 'filler-injection',
     title: 'همه چیز درباره تزریق ژل و فیلر لب',
     excerpt: 'تفاوت انواع فیلرها و نکات مهم برای داشتن لب‌های طبیعی و زیبا.',
-    thumbnail:
-      'https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?auto=format&fit=crop&w=800&q=80',
+    thumbnail: '/images/article-lip-filler.webp',
     date: '۱۵ مرداد ۱۴۰۵',
     type: 'article',
     content: `
       <h2>انتخاب نوع فیلر مناسب</h2>
       <p>فیلرهای بر پایه هیالورونیک اسید به دلیل سازگاری بالا با بدن و قابلیت جذب طبیعی، بهترین گزینه برای فرم‌دهی به لب‌ها هستند.</p>
-    `,
-  },
-  {
-    id: '4',
-    slug: 'laser-hair-removal',
-    title: 'چرا لیزر کندلا بهترین گزینه برای لیزر موهای زائد است؟',
-    excerpt: 'بررسی عملکرد لیزر الکساندرایت کندلا و تعداد جلسات مورد نیاز.',
-    thumbnail:
-      'https://images.unsplash.com/photo-1560750588-73207b1ef5b8?auto=format&fit=crop&w=800&q=80',
-    date: '۱۰ مرداد ۱۴۰۵',
-    type: 'article',
-    content: `
-      <h2>مزایای سیستم کولینگ کندلا</h2>
-      <p>دستگاه کندلا با استفاده از سیستم سرمایشی پیشرفته، درد ناشی از شات‌های لیزر را به حداقل ممکن می‌رساند.</p>
     `,
   },
   {
@@ -78,8 +62,7 @@ export const articlesData = [
     slug: 'microneedling-benefits',
     title: 'میکرونیدلینگ و درمان جای جوش و آکنه',
     excerpt: 'چگونه میکرونیدلینگ باعث کلاژن‌سازی و ترمیم بافت آسیب‌دیده پوست می‌شود؟',
-    thumbnail:
-      'https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?auto=format&fit=crop&w=800&q=80',
+    thumbnail: '/images/article-microneedling.webp',
     date: '۰۱ مرداد ۱۴۰۵',
     type: 'article',
     content: `
@@ -92,8 +75,7 @@ export const articlesData = [
     slug: 'co2-fractional-laser',
     title: 'لیزر CO2 فرکشنال برای جوانسازی پوست',
     excerpt: 'بررسی مزایا و دوران نقاهت لیزر فرکشنال در رفع لک و چروک.',
-    thumbnail:
-      'https://images.unsplash.com/photo-1519699047748-de8e457a634e?auto=format&fit=crop&w=800&q=80',
+    thumbnail: '/images/article-co2-fractional-laser.webp',
     date: '۲۵ تیر ۱۴۰۵',
     type: 'article',
     content: `

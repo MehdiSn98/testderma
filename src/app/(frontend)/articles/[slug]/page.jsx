@@ -80,12 +80,12 @@ export default async function ArticleDetailPage({ params }) {
 
         {/* محتوای اصلی مقاله */}
         {isLexicalContent ? (
-          <div className="prose prose-sm sm:prose-base max-w-none text-clinic-coffee-light leading-relaxed space-y-4 break-words mb-10">
+          <div className="max-w-none text-clinic-coffee-light text-sm sm:text-base leading-8 space-y-3 break-words mb-10 [&_h2]:text-base sm:[&_h2]:text-xl [&_h2]:font-bold [&_h2]:text-clinic-coffee-dark [&_h2]:pt-4 [&_h2]:pb-1 [&_p]:text-justify">
             <RichText data={article.content} />
           </div>
         ) : (
           <div
-            className="prose prose-sm sm:prose-base max-w-none text-clinic-coffee-light leading-relaxed space-y-4 break-words mb-10"
+            className="max-w-none text-clinic-coffee-light text-sm sm:text-base leading-8 space-y-3 break-words mb-10 [&_h2]:text-base sm:[&_h2]:text-xl [&_h2]:font-bold [&_h2]:text-clinic-coffee-dark [&_h2]:pt-4 [&_h2]:pb-1 [&_p]:text-justify"
             dangerouslySetInnerHTML={{ __html: String(article.content || '') }}
           />
         )}

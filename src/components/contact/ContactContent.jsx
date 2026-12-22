@@ -55,7 +55,7 @@ export default function ContactContent({ settings, services = [] }) {
 
       setFeedback({
         type: 'success',
-        text: 'درخواست مشاوره شما با موفقیت ثبت شد. کارشناسان مطب در اسرع وقت با شما تماس خواهند گرفت.',
+        text: 'پیام شما با موفقیت برای پزشک ثبت شد. در اولین فرصت بررسی و با شما تماس گرفته خواهد شد.',
       })
       setFormData({ fullName: '', phone: '', service: '', message: '' })
     } catch {
@@ -75,7 +75,7 @@ export default function ContactContent({ settings, services = [] }) {
           تماس با ما
         </h1>
         <p className="text-xs sm:text-sm text-clinic-coffee-light max-w-md mx-auto">
-          برای مشاوره و رزرو نوبت در مطب، از اطلاعات زیر استفاده کنید یا فرم درخواست مشاوره را تکمیل نمایید.
+          برای ارتباط با پزشک، طرح سوال یا هماهنگی نوبت، از اطلاعات زیر استفاده کنید یا پیام خود را از طریق فرم ارسال نمایید.
         </p>
       </div>
 
@@ -155,10 +155,10 @@ export default function ContactContent({ settings, services = [] }) {
       <div className="bg-clinic-cream-hover/40 border border-clinic-border/40 rounded-3xl p-6 sm:p-10 shadow-clinic-card backdrop-blur-sm">
         <div className="mb-6 text-right">
           <h2 className="text-lg sm:text-xl font-bold text-clinic-coffee-dark mb-1">
-            درخواست مشاوره رایگان
+            ارتباط با پزشک
           </h2>
           <p className="text-xs sm:text-sm text-clinic-coffee-light">
-            مشخصات خود را وارد کنید تا در اولین فرصت جهت مشاوره با شما تماس بگیریم.
+            مشخصات و پیام خود را وارد کنید تا در اولین فرصت توسط پزشک بررسی و با شما تماس گرفته شود.
           </p>
         </div>
 
@@ -216,13 +216,13 @@ export default function ContactContent({ settings, services = [] }) {
 
           <div>
             <label className="block text-xs sm:text-sm font-medium text-clinic-coffee-dark mb-1.5">
-              پیام یا شرح مشکل پوستی
+              متن پیام یا سوال شما
             </label>
             <textarea
               rows={4}
               value={formData.message}
               onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-              placeholder="توضیحات تکمیلی خود را اینجا بنویسید..."
+              placeholder="پیام یا سوال خود را برای پزشک اینجا بنویسید..."
               className="w-full rounded-xl border border-clinic-border bg-white px-4 py-2.5 text-sm text-clinic-coffee-dark focus:outline-none focus:border-clinic-coffee-dark"
             />
           </div>
@@ -245,7 +245,7 @@ export default function ContactContent({ settings, services = [] }) {
               disabled={submitting}
               className="px-6 py-2.5 rounded-xl bg-clinic-coffee-dark hover:bg-clinic-coffee-deep text-clinic-cream-light text-sm font-semibold transition-all shadow-md disabled:opacity-60"
             >
-              {submitting ? 'در حال ارسال...' : 'ثبت درخواست مشاوره'}
+              {submitting ? 'در حال ارسال...' : 'ارسال پیام به پزشک'}
             </button>
           </div>
         </form>

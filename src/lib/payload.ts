@@ -62,8 +62,8 @@ export const defaultHomePageData = {
   doctorBadge: 'متخصص پوست و مو',
   aboutTitle: 'درباره پزشک متخصص',
   aboutBio:
-    'دارای بورد تخصصی پوست، مو، زیبایی و لیزر با سال‌ها تجربه در درمان بیماری‌های پوستی و اجرای متدهای نوین جوانسازی. هدف ما ارائه خدمات تشخیصی و درمانی مبتنی بر مدرن‌ترین استانداردهای پزشکی روز دنیا، در محیطی کاملاً ایمن، استریل و آرام برای شما عزیزان است.',
-  doctorImage: '',
+    'متخصص پوست، مو، زیبایی و لیزر با سال‌ها تجربه در درمان بیماری‌های پوستی و اجرای متدهای نوین جوانسازی. هدف ما ارائه خدمات تشخیصی و درمانی مبتنی بر مدرن‌ترین استانداردهای پزشکی روز دنیا، در محیطی کاملاً ایمن، استریل و آرام برای شما عزیزان است.',
+  doctorImage: '/images/doctor-portrait.webp',
   stats: [
     { value: '+۱۰', label: 'سال تجربه' },
     { value: '+۵۰۰۰', label: 'مراجعین رضایتمند' },
@@ -140,7 +140,7 @@ export async function getHomePageData() {
       doctorBadge: doc.doctorBadge || defaultHomePageData.doctorBadge,
       aboutTitle: doc.aboutTitle || defaultHomePageData.aboutTitle,
       aboutBio: doc.aboutBio || defaultHomePageData.aboutBio,
-      doctorImage: getMediaUrl(doc.doctorImage as MediaLike, ''),
+      doctorImage: getMediaUrl(doc.doctorImage as MediaLike, defaultHomePageData.doctorImage),
       stats,
     }
   } catch {

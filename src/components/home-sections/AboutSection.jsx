@@ -16,8 +16,8 @@ export default function AboutSection({ data }) {
   const aboutTitle = data?.aboutTitle || 'درباره پزشک متخصص'
   const aboutBio =
     data?.aboutBio ||
-    'دارای بورد تخصصی پوست، مو، زیبایی و لیزر با سال‌ها تجربه در درمان بیماری‌های پوستی و اجرای متدهای نوین جوانسازی. هدف ما ارائه خدمات تشخیصی و درمانی مبتنی بر مدرن‌ترین استانداردهای پزشکی روز دنیا، در محیطی کاملاً ایمن، استریل و آرام برای شما عزیزان است.'
-  const doctorImage = data?.doctorImage || ''
+    'متخصص پوست، مو، زیبایی و لیزر با سال‌ها تجربه در درمان بیماری‌های پوستی و اجرای متدهای نوین جوانسازی. هدف ما ارائه خدمات تشخیصی و درمانی مبتنی بر مدرن‌ترین استانداردهای پزشکی روز دنیا، در محیطی کاملاً ایمن، استریل و آرام برای شما عزیزان است.'
+  const doctorImage = data?.doctorImage || '/images/doctor-portrait.webp'
   const stats = data?.stats && data.stats.length > 0 ? data.stats : defaultStats
 
   return (
@@ -36,15 +36,15 @@ export default function AboutSection({ data }) {
         <div className="absolute top-0 left-0 w-40 h-40 bg-clinic-cream-card/40 rounded-full blur-3xl pointer-events-none" />
 
         <div className="relative shrink-0">
-          <div className="w-36 h-36 sm:w-48 sm:h-48 rounded-2xl bg-gradient-to-tr from-clinic-coffee-dark to-clinic-cream-card p-1 shadow-lg">
-            <div className="w-full h-full bg-clinic-cream-dark rounded-[14px] overflow-hidden flex items-center justify-center relative">
+          <div className="w-40 h-40 sm:w-52 sm:h-52 rounded-full bg-gradient-to-tr from-clinic-coffee-dark via-clinic-gold to-clinic-cream-card p-1.5 shadow-lg ring-2 ring-clinic-border/50">
+            <div className="w-full h-full bg-clinic-cream-dark rounded-full overflow-hidden flex items-center justify-center relative">
               {doctorImage ? (
                 <ImageWithSkeleton
                   src={doctorImage}
                   alt={aboutTitle}
                   fill
-                  sizes="(max-width: 640px) 144px, 192px"
-                  className="object-cover"
+                  sizes="(max-width: 640px) 160px, 208px"
+                  className="object-cover object-center"
                 />
               ) : (
                 <span className="text-6xl sm:text-7xl select-none">👩‍⚕️</span>
@@ -52,7 +52,7 @@ export default function AboutSection({ data }) {
             </div>
           </div>
 
-          <div className="absolute -bottom-3 -right-3 bg-clinic-coffee-dark text-clinic-cream-light text-[11px] font-bold px-3 py-1 rounded-full shadow-md border-2 border-clinic-cream-light">
+          <div className="absolute -bottom-2 right-1/2 translate-x-1/2 whitespace-nowrap bg-clinic-coffee-dark text-clinic-cream-light text-[11px] font-bold px-3.5 py-1 rounded-full shadow-md border-2 border-clinic-cream-light">
             {doctorBadge}
           </div>
         </div>

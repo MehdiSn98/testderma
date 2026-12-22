@@ -34,7 +34,7 @@ export default async function ArticleDetailPage({ params }) {
   }
 
   return (
-    <div className="max-w-3xl mx-auto px-4 py-10 sm:py-14">
+    <div className="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-14">
       <article className="bg-clinic-cream-light border border-clinic-border/50 rounded-3xl p-5 sm:p-8 shadow-clinic-card">
         {/* هدر مقاله */}
         <div className="mb-6 text-center md:text-right">
@@ -61,12 +61,12 @@ export default async function ArticleDetailPage({ params }) {
             ></iframe>
           </div>
         ) : (
-          <div className="relative w-full h-64 sm:h-96 rounded-2xl overflow-hidden border border-clinic-border mb-8 shadow-sm">
+          <div className="relative w-full h-64 sm:h-96 md:h-[460px] rounded-2xl overflow-hidden border border-clinic-border mb-8 shadow-sm">
             <ImageWithSkeleton
               src={article.thumbnail}
               alt={article.title}
               fill
-              sizes="(max-width: 768px) 100vw, 768px"
+              sizes="(max-width: 768px) 100vw, 1152px"
               className="object-cover"
               priority
             />

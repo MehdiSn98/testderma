@@ -35,10 +35,10 @@ export default async function ArticleDetailPage({ params }) {
 
   return (
     <div className="max-w-3xl mx-auto px-4 py-10 sm:py-14">
-      <article className="bg-clinic-cream-light border border-clinic-border rounded-3xl p-5 sm:p-8 shadow-clinic-card">
+      <article className="bg-clinic-cream-light border border-clinic-border/50 rounded-3xl p-5 sm:p-8 shadow-clinic-card">
         {/* هدر مقاله */}
-        <div className="mb-6">
-          <div className="flex items-center gap-2 text-xs text-clinic-coffee-light mb-2">
+        <div className="mb-6 text-center md:text-right">
+          <div className="inline-flex items-center gap-2 text-xs text-clinic-coffee-light mb-3 px-3.5 py-1 rounded-full bg-clinic-cream-card/70 border border-clinic-border/50">
             <span>{article.date}</span>
             <span>•</span>
             <span className="font-semibold text-clinic-coffee-dark">
@@ -74,21 +74,23 @@ export default async function ArticleDetailPage({ params }) {
         )}
 
         {/* خلاصه مقاله */}
-        <div className="p-4 rounded-2xl bg-clinic-cream-dark/60 border border-clinic-border mb-6 text-xs sm:text-sm text-clinic-coffee-dark font-medium leading-relaxed">
+        <div className="p-4 sm:p-5 rounded-2xl bg-clinic-cream-dark/60 border border-clinic-border/60 mb-6 text-xs sm:text-sm text-clinic-coffee-dark font-medium leading-relaxed text-center md:text-right">
           {article.excerpt}
         </div>
 
         {/* محتوای اصلی مقاله */}
-        {isLexicalContent ? (
-          <div className="max-w-none text-clinic-coffee-light text-sm sm:text-base leading-8 space-y-3 break-words mb-10 [&_h2]:text-base sm:[&_h2]:text-xl [&_h2]:font-bold [&_h2]:text-clinic-coffee-dark [&_h2]:pt-4 [&_h2]:pb-1 [&_p]:text-justify">
-            <RichText data={article.content} />
-          </div>
-        ) : (
-          <div
-            className="max-w-none text-clinic-coffee-light text-sm sm:text-base leading-8 space-y-3 break-words mb-10 [&_h2]:text-base sm:[&_h2]:text-xl [&_h2]:font-bold [&_h2]:text-clinic-coffee-dark [&_h2]:pt-4 [&_h2]:pb-1 [&_p]:text-justify"
-            dangerouslySetInnerHTML={{ __html: String(article.content || '') }}
-          />
-        )}
+        <div className="bg-clinic-cream-dark/35 border border-clinic-border/40 rounded-2xl p-4 sm:p-6 mb-8">
+          {isLexicalContent ? (
+            <div className="max-w-none text-clinic-coffee-light text-xs sm:text-sm leading-7 sm:leading-8 space-y-3 break-words text-center md:text-justify [&_h2]:text-sm sm:[&_h2]:text-base [&_h2]:font-bold [&_h2]:text-clinic-coffee-dark [&_h2]:bg-clinic-cream-card/50 [&_h2]:border [&_h2]:border-clinic-border/50 [&_h2]:rounded-xl [&_h2]:px-3.5 [&_h2]:py-2 [&_h2]:mt-5 [&_h2:first-child]:mt-0 [&_h2]:mb-2 [&_h2]:text-center md:[&_h2]:text-right md:[&_h2]:border-r-4 md:[&_h2]:border-r-clinic-coffee-dark">
+              <RichText data={article.content} />
+            </div>
+          ) : (
+            <div
+              className="max-w-none text-clinic-coffee-light text-xs sm:text-sm leading-7 sm:leading-8 space-y-3 break-words text-center md:text-justify [&_h2]:text-sm sm:[&_h2]:text-base [&_h2]:font-bold [&_h2]:text-clinic-coffee-dark [&_h2]:bg-clinic-cream-card/50 [&_h2]:border [&_h2]:border-clinic-border/50 [&_h2]:rounded-xl [&_h2]:px-3.5 [&_h2]:py-2 [&_h2]:mt-5 [&_h2:first-child]:mt-0 [&_h2]:mb-2 [&_h2]:text-center md:[&_h2]:text-right md:[&_h2]:border-r-4 md:[&_h2]:border-r-clinic-coffee-dark"
+              dangerouslySetInnerHTML={{ __html: String(article.content || '') }}
+            />
+          )}
+        </div>
 
         {/* دکمه بازگشت به لیست مقالات */}
         <div className="pt-6 border-t border-clinic-border flex justify-center">

@@ -6,7 +6,7 @@ export const articlesData = [
     excerpt:
       'برای دریافت بهترین نتیجه از تزریق بوتاکس و جلوگیری از عوارض جانبی، رعایت این نکات الزامی است.',
     thumbnail: '/images/article-botox-care.webp',
-    date: '۲۲ مرداد ۱۴۰۵',
+    date: '۳۰ آذر ۱۴۰۵',
     type: 'article',
     content: `
       <h2>بوتاکس چگونه عمل می‌کند؟</h2>
@@ -39,7 +39,7 @@ export const articlesData = [
     title: 'همه چیز درباره تزریق ژل و فیلر لب',
     excerpt: 'تفاوت انواع فیلرها و نکات مهم برای داشتن لب‌های طبیعی و زیبا.',
     thumbnail: '/images/article-lip-filler.webp',
-    date: '۱۵ مرداد ۱۴۰۵',
+    date: '۲۶ آذر ۱۴۰۵',
     type: 'article',
     content: `
       <h2>فیلر هیالورونیک اسید چیست و چرا بهترین انتخاب است؟</h2>
@@ -73,7 +73,7 @@ export const articlesData = [
     title: 'میکرونیدلینگ و درمان جای جوش و آکنه',
     excerpt: 'چگونه میکرونیدلینگ باعث کلاژن‌سازی و ترمیم بافت آسیب‌دیده پوست می‌شود؟',
     thumbnail: '/images/article-microneedling.webp',
-    date: '۰۱ مرداد ۱۴۰۵',
+    date: '۲۲ آذر ۱۴۰۵',
     type: 'article',
     content: `
       <h2>مکانیزم اثر میکرونیدلینگ در بازسازی پوست</h2>
@@ -92,7 +92,7 @@ export const articlesData = [
     title: 'لیزر CO2 فرکشنال برای جوانسازی پوست',
     excerpt: 'بررسی مزایا و دوران نقاهت لیزر فرکشنال در رفع لک و چروک.',
     thumbnail: '/images/article-co2-fractional-laser.webp',
-    date: '۲۵ تیر ۱۴۰۵',
+    date: '۱۸ آذر ۱۴۰۵',
     type: 'article',
     content: `
       <h2>لیزر CO2 فرکشنال چگونه عمل می‌کند؟</h2>

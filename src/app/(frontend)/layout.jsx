@@ -27,7 +27,11 @@ export async function generateMetadata() {
       'دکتر سنان زاده',
       'سنان زاده',
       'متخصص پوست و مو',
+      'متخصص پوست و مو آبادان',
       'متخصص پوست آبادان',
+      'بهترین متخصص پوست آبادان',
+      'دکتر پوست آبادان',
+      'کلینیک زیبایی آبادان',
       'لیزر CO2 فرکشنال',
       'لیزر RF فرکشنال ترمیا',
       'تزریق بوتاکس و فیلر',
@@ -80,7 +84,13 @@ export default async function RootLayout({ children }) {
     address: {
       '@type': 'PostalAddress',
       streetAddress: settings.address,
+      addressLocality: 'آبادان',
+      addressRegion: 'خوزستان',
       addressCountry: 'IR',
+    },
+    areaServed: {
+      '@type': 'City',
+      name: 'آبادان',
     },
     geo: {
       '@type': 'GeoCoordinates',

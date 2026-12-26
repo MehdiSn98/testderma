@@ -2,8 +2,8 @@ import ServicesList from '@/components/services/ServicesList'
 import { getServices } from '@/lib/payload'
 
 export const metadata = {
-  title: 'خدمات تخصصی کلینیک | مطب پوست و مو',
-  description: 'ارائه برترین خدمات زیبایی و درمانی با پیشرفته‌ترین تجهیزات روز دنیا',
+  title: 'خدمات تخصصی کلینیک در آبادان | متخصص پوست و مو',
+  description: 'ارائه برترین خدمات زیبایی، لیزر و درمانی پوست و مو در آبادان با پیشرفته‌ترین تجهیزات روز دنیا',
 }
 
 export default async function ServicesPage() {

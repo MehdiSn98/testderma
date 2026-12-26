@@ -94,12 +94,6 @@ export default async function RootLayout({ children }) {
   return (
     <html lang="fa" dir="rtl" data-theme={settings.theme} suppressHydrationWarning>
       <head>
-        <link
-          rel="preload"
-          as="image"
-          href={settings.loaderPosterImage || '/images/logo-closed.webp'}
-        />
-        <link rel="preload" as="video" href="/videos/clinic-logo.mp4" type="video/mp4" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

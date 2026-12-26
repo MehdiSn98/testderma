@@ -158,7 +158,7 @@ export default function ContactContent({ settings, services = [] }) {
             ارتباط با پزشک
           </h2>
           <p className="text-xs sm:text-sm text-clinic-coffee-light">
-            مشخصات و پیام خود را وارد کنید تا در اولین فرصت توسط پزشک بررسی و با شما تماس گرفته شود.
+            مشخصات و پیام خود را وارد کنید تا در اولین فرصت توسط پزشک بررسی شود.
           </p>
         </div>
 

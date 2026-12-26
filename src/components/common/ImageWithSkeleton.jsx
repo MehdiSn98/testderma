@@ -10,7 +10,15 @@ export default function ImageWithSkeleton({
   onLoad,
   ...props
 }) {
-  const [loaded, setLoaded] = useState(false)
+  const [loaded, setLoaded] = useState(Boolean(props.priority))
+
+  if (props.priority) {
+    return (
+      <div className={`relative w-full h-full ${containerClassName}`}>
+        <Image {...props} onLoad={onLoad} className={className} />
+      </div>
+    )
+  }
 
   return (
     <div className={`relative w-full h-full ${containerClassName}`}>

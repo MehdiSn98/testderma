@@ -155,6 +155,7 @@ export default function HeroSlider({ slides = servicesSlides }) {
                     alt={slide.title}
                     fill
                     priority={index === 0}
+                    loading={index === 0 ? 'eager' : 'lazy'}
                     fetchPriority={index === 0 ? 'high' : 'auto'}
                     sizes="(max-width: 640px) 100vw, (max-width: 1200px) 92vw, 1152px"
                     className="object-cover object-center"
